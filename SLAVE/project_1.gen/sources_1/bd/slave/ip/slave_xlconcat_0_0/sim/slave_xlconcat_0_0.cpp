@@ -61,7 +61,7 @@
 
 
 #ifdef XILINX_SIMULATOR
-slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slave_xlconcat_0_0_sc(nm), In0("In0"), In1("In1"), In2("In2"), In3("In3"), In4("In4"), In5("In5"), In6("In6"), In7("In7"), In8("In8"), In9("In9"), In10("In10"), dout("dout")
+slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slave_xlconcat_0_0_sc(nm), In0("In0"), In1("In1"), In2("In2"), In3("In3"), In4("In4"), In5("In5"), In6("In6"), In7("In7"), In8("In8"), In9("In9"), In10("In10"), In11("In11"), dout("dout")
 {
 
   // initialize pins
@@ -76,6 +76,7 @@ slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slav
   mp_impl->In8(In8);
   mp_impl->In9(In9);
   mp_impl->In10(In10);
+  mp_impl->In11(In11);
   mp_impl->dout(dout);
 
 }
@@ -90,7 +91,7 @@ void slave_xlconcat_0_0::before_end_of_elaboration()
 
 
 #ifdef XM_SYSTEMC
-slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slave_xlconcat_0_0_sc(nm), In0("In0"), In1("In1"), In2("In2"), In3("In3"), In4("In4"), In5("In5"), In6("In6"), In7("In7"), In8("In8"), In9("In9"), In10("In10"), dout("dout")
+slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slave_xlconcat_0_0_sc(nm), In0("In0"), In1("In1"), In2("In2"), In3("In3"), In4("In4"), In5("In5"), In6("In6"), In7("In7"), In8("In8"), In9("In9"), In10("In10"), In11("In11"), dout("dout")
 {
 
   // initialize pins
@@ -105,6 +106,7 @@ slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slav
   mp_impl->In8(In8);
   mp_impl->In9(In9);
   mp_impl->In10(In10);
+  mp_impl->In11(In11);
   mp_impl->dout(dout);
 
 }
@@ -119,7 +121,7 @@ void slave_xlconcat_0_0::before_end_of_elaboration()
 
 
 #ifdef RIVIERA
-slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slave_xlconcat_0_0_sc(nm), In0("In0"), In1("In1"), In2("In2"), In3("In3"), In4("In4"), In5("In5"), In6("In6"), In7("In7"), In8("In8"), In9("In9"), In10("In10"), dout("dout")
+slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slave_xlconcat_0_0_sc(nm), In0("In0"), In1("In1"), In2("In2"), In3("In3"), In4("In4"), In5("In5"), In6("In6"), In7("In7"), In8("In8"), In9("In9"), In10("In10"), In11("In11"), dout("dout")
 {
 
   // initialize pins
@@ -134,6 +136,7 @@ slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slav
   mp_impl->In8(In8);
   mp_impl->In9(In9);
   mp_impl->In10(In10);
+  mp_impl->In11(In11);
   mp_impl->dout(dout);
 
 }
@@ -148,7 +151,7 @@ void slave_xlconcat_0_0::before_end_of_elaboration()
 
 
 #ifdef VCSSYSTEMC
-slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slave_xlconcat_0_0_sc(nm),  In0("In0"), In1("In1"), In2("In2"), In3("In3"), In4("In4"), In5("In5"), In6("In6"), In7("In7"), In8("In8"), In9("In9"), In10("In10"), dout("dout")
+slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slave_xlconcat_0_0_sc(nm),  In0("In0"), In1("In1"), In2("In2"), In3("In3"), In4("In4"), In5("In5"), In6("In6"), In7("In7"), In8("In8"), In9("In9"), In10("In10"), In11("In11"), dout("dout")
 {
   // initialize pins
   mp_impl->In0(In0);
@@ -162,6 +165,7 @@ slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slav
   mp_impl->In8(In8);
   mp_impl->In9(In9);
   mp_impl->In10(In10);
+  mp_impl->In11(In11);
   mp_impl->dout(dout);
 
   // Instantiate Socket Stubs
@@ -179,7 +183,7 @@ void slave_xlconcat_0_0::before_end_of_elaboration()
 
 
 #ifdef MTI_SYSTEMC
-slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slave_xlconcat_0_0_sc(nm),  In0("In0"), In1("In1"), In2("In2"), In3("In3"), In4("In4"), In5("In5"), In6("In6"), In7("In7"), In8("In8"), In9("In9"), In10("In10"), dout("dout")
+slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slave_xlconcat_0_0_sc(nm),  In0("In0"), In1("In1"), In2("In2"), In3("In3"), In4("In4"), In5("In5"), In6("In6"), In7("In7"), In8("In8"), In9("In9"), In10("In10"), In11("In11"), dout("dout")
 {
   // initialize pins
   mp_impl->In0(In0);
@@ -193,6 +197,7 @@ slave_xlconcat_0_0::slave_xlconcat_0_0(const sc_core::sc_module_name& nm) : slav
   mp_impl->In8(In8);
   mp_impl->In9(In9);
   mp_impl->In10(In10);
+  mp_impl->In11(In11);
   mp_impl->dout(dout);
 
   // Instantiate Socket Stubs

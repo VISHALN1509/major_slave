@@ -65,6 +65,30 @@
 						"WVALID": { "actual": "s_axi_wvalid"}
 					}
 				},
+				"/axi_gpio_1/S_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "s_axi_aclk"},
+						"ARADDR": { "actual": "s_axi_araddr[8:0]"},
+						"ARESETN": { "actual": "s_axi_aresetn"},
+						"ARREADY": { "actual": "s_axi_arready"},
+						"ARVALID": { "actual": "s_axi_arvalid"},
+						"AWADDR": { "actual": "s_axi_awaddr[8:0]"},
+						"AWREADY": { "actual": "s_axi_awready"},
+						"AWVALID": { "actual": "s_axi_awvalid"},
+						"BREADY": { "actual": "s_axi_bready"},
+						"BRESP": { "actual": "s_axi_bresp[1:0]"},
+						"BVALID": { "actual": "s_axi_bvalid"},
+						"RDATA": { "actual": "s_axi_rdata[31:0]"},
+						"RREADY": { "actual": "s_axi_rready"},
+						"RRESP": { "actual": "s_axi_rresp[1:0]"},
+						"RVALID": { "actual": "s_axi_rvalid"},
+						"WDATA": { "actual": "s_axi_wdata[31:0]"},
+						"WREADY": { "actual": "s_axi_wready"},
+						"WSTRB": { "actual": "s_axi_wstrb[3:0]"},
+						"WVALID": { "actual": "s_axi_wvalid"}
+					}
+				},
 				"/axi_intc_0/s_axi": {
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
@@ -413,6 +437,30 @@
 						"WREADY": { "actual": "M12_AXI_wready"},
 						"WSTRB": { "actual": "M12_AXI_wstrb[51:48]"},
 						"WVALID": { "actual": "M12_AXI_wvalid"}
+					}
+				},
+				"/axi_interconnect_0/M13_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "M13_ACLK"},
+						"ARADDR": { "actual": "M13_AXI_araddr[447:416]"},
+						"ARESETN": { "actual": "ARESETN"},
+						"ARREADY": { "actual": "M13_AXI_arready"},
+						"ARVALID": { "actual": "M13_AXI_arvalid"},
+						"AWADDR": { "actual": "M13_AXI_awaddr[447:416]"},
+						"AWREADY": { "actual": "M13_AXI_awready"},
+						"AWVALID": { "actual": "M13_AXI_awvalid"},
+						"BREADY": { "actual": "M13_AXI_bready"},
+						"BRESP": { "actual": "M13_AXI_bresp[27:26]"},
+						"BVALID": { "actual": "M13_AXI_bvalid"},
+						"RDATA": { "actual": "M13_AXI_rdata[447:416]"},
+						"RREADY": { "actual": "M13_AXI_rready"},
+						"RRESP": { "actual": "M13_AXI_rresp[27:26]"},
+						"RVALID": { "actual": "M13_AXI_rvalid"},
+						"WDATA": { "actual": "M13_AXI_wdata[447:416]"},
+						"WREADY": { "actual": "M13_AXI_wready"},
+						"WSTRB": { "actual": "M13_AXI_wstrb[55:52]"},
+						"WVALID": { "actual": "M13_AXI_wvalid"}
 					}
 				},
 				"/axi_interconnect_0/S00_AXI": {
@@ -1149,6 +1197,54 @@
 						"WVALID": { "actual": "S_AXI_wvalid"}
 					}
 				},
+				"/axi_interconnect_0/m13_couplers/M_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "M_ACLK"},
+						"ARADDR": { "actual": "M_AXI_araddr[447:416]"},
+						"ARESETN": { "actual": "M_ARESETN"},
+						"ARREADY": { "actual": "M_AXI_arready"},
+						"ARVALID": { "actual": "M_AXI_arvalid"},
+						"AWADDR": { "actual": "M_AXI_awaddr[447:416]"},
+						"AWREADY": { "actual": "M_AXI_awready"},
+						"AWVALID": { "actual": "M_AXI_awvalid"},
+						"BREADY": { "actual": "M_AXI_bready"},
+						"BRESP": { "actual": "M_AXI_bresp[27:26]"},
+						"BVALID": { "actual": "M_AXI_bvalid"},
+						"RDATA": { "actual": "M_AXI_rdata[447:416]"},
+						"RREADY": { "actual": "M_AXI_rready"},
+						"RRESP": { "actual": "M_AXI_rresp[27:26]"},
+						"RVALID": { "actual": "M_AXI_rvalid"},
+						"WDATA": { "actual": "M_AXI_wdata[447:416]"},
+						"WREADY": { "actual": "M_AXI_wready"},
+						"WSTRB": { "actual": "M_AXI_wstrb[55:52]"},
+						"WVALID": { "actual": "M_AXI_wvalid"}
+					}
+				},
+				"/axi_interconnect_0/m13_couplers/S_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "S_ACLK"},
+						"ARADDR": { "actual": "S_AXI_araddr[447:416]"},
+						"ARESETN": { "actual": "S_ARESETN"},
+						"ARREADY": { "actual": "S_AXI_arready"},
+						"ARVALID": { "actual": "S_AXI_arvalid"},
+						"AWADDR": { "actual": "S_AXI_awaddr[447:416]"},
+						"AWREADY": { "actual": "S_AXI_awready"},
+						"AWVALID": { "actual": "S_AXI_awvalid"},
+						"BREADY": { "actual": "S_AXI_bready"},
+						"BRESP": { "actual": "S_AXI_bresp[27:26]"},
+						"BVALID": { "actual": "S_AXI_bvalid"},
+						"RDATA": { "actual": "S_AXI_rdata[447:416]"},
+						"RREADY": { "actual": "S_AXI_rready"},
+						"RRESP": { "actual": "S_AXI_rresp[27:26]"},
+						"RVALID": { "actual": "S_AXI_rvalid"},
+						"WDATA": { "actual": "S_AXI_wdata[447:416]"},
+						"WREADY": { "actual": "S_AXI_wready"},
+						"WSTRB": { "actual": "S_AXI_wstrb[55:52]"},
+						"WVALID": { "actual": "S_AXI_wvalid"}
+					}
+				},
 				"/axi_interconnect_0/s00_couplers/M_AXI": {
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
@@ -1199,58 +1295,6 @@
 						"WREADY": { "actual": "S_AXI_wready"},
 						"WSTRB": { "actual": "S_AXI_wstrb[3:0]"},
 						"WVALID": { "actual": "S_AXI_wvalid"}
-					}
-				},
-				"/axi_interconnect_0/s00_mmu/M_AXI": {
-					"interface": "xilinx.com:interface:aximm:1.0",
-					"ports": {
-						"ACLK": { "actual": "aclk"},
-						"ARADDR": { "actual": "m_axi_araddr[31:0]"},
-						"ARESETN": { "actual": "aresetn"},
-						"ARPROT": { "actual": "m_axi_arprot[2:0]"},
-						"ARREADY": { "actual": "m_axi_arready"},
-						"ARVALID": { "actual": "m_axi_arvalid"},
-						"AWADDR": { "actual": "m_axi_awaddr[31:0]"},
-						"AWPROT": { "actual": "m_axi_awprot[2:0]"},
-						"AWREADY": { "actual": "m_axi_awready"},
-						"AWVALID": { "actual": "m_axi_awvalid"},
-						"BREADY": { "actual": "m_axi_bready"},
-						"BRESP": { "actual": "m_axi_bresp[1:0]"},
-						"BVALID": { "actual": "m_axi_bvalid"},
-						"RDATA": { "actual": "m_axi_rdata[31:0]"},
-						"RREADY": { "actual": "m_axi_rready"},
-						"RRESP": { "actual": "m_axi_rresp[1:0]"},
-						"RVALID": { "actual": "m_axi_rvalid"},
-						"WDATA": { "actual": "m_axi_wdata[31:0]"},
-						"WREADY": { "actual": "m_axi_wready"},
-						"WSTRB": { "actual": "m_axi_wstrb[3:0]"},
-						"WVALID": { "actual": "m_axi_wvalid"}
-					}
-				},
-				"/axi_interconnect_0/s00_mmu/S_AXI": {
-					"interface": "xilinx.com:interface:aximm:1.0",
-					"ports": {
-						"ACLK": { "actual": "aclk"},
-						"ARADDR": { "actual": "s_axi_araddr[31:0]"},
-						"ARESETN": { "actual": "aresetn"},
-						"ARPROT": { "actual": "s_axi_arprot[2:0]"},
-						"ARREADY": { "actual": "s_axi_arready"},
-						"ARVALID": { "actual": "s_axi_arvalid"},
-						"AWADDR": { "actual": "s_axi_awaddr[31:0]"},
-						"AWPROT": { "actual": "s_axi_awprot[2:0]"},
-						"AWREADY": { "actual": "s_axi_awready"},
-						"AWVALID": { "actual": "s_axi_awvalid"},
-						"BREADY": { "actual": "s_axi_bready"},
-						"BRESP": { "actual": "s_axi_bresp[1:0]"},
-						"BVALID": { "actual": "s_axi_bvalid"},
-						"RDATA": { "actual": "s_axi_rdata[31:0]"},
-						"RREADY": { "actual": "s_axi_rready"},
-						"RRESP": { "actual": "s_axi_rresp[1:0]"},
-						"RVALID": { "actual": "s_axi_rvalid"},
-						"WDATA": { "actual": "s_axi_wdata[31:0]"},
-						"WREADY": { "actual": "s_axi_wready"},
-						"WSTRB": { "actual": "s_axi_wstrb[3:0]"},
-						"WVALID": { "actual": "s_axi_wvalid"}
 					}
 				},
 				"/axi_interconnect_0/xbar/M00_AXI": {
@@ -1589,6 +1633,32 @@
 						"WREADY": { "actual": "m_axi_wready[12:12]"},
 						"WSTRB": { "actual": "m_axi_wstrb[51:48]"},
 						"WVALID": { "actual": "m_axi_wvalid[12:12]"}
+					}
+				},
+				"/axi_interconnect_0/xbar/M13_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARADDR": { "actual": "m_axi_araddr[447:416]"},
+						"ARESETN": { "actual": "aresetn"},
+						"ARPROT": { "actual": "m_axi_arprot[41:39]"},
+						"ARREADY": { "actual": "m_axi_arready[13:13]"},
+						"ARVALID": { "actual": "m_axi_arvalid[13:13]"},
+						"AWADDR": { "actual": "m_axi_awaddr[447:416]"},
+						"AWPROT": { "actual": "m_axi_awprot[41:39]"},
+						"AWREADY": { "actual": "m_axi_awready[13:13]"},
+						"AWVALID": { "actual": "m_axi_awvalid[13:13]"},
+						"BREADY": { "actual": "m_axi_bready[13:13]"},
+						"BRESP": { "actual": "m_axi_bresp[27:26]"},
+						"BVALID": { "actual": "m_axi_bvalid[13:13]"},
+						"RDATA": { "actual": "m_axi_rdata[447:416]"},
+						"RREADY": { "actual": "m_axi_rready[13:13]"},
+						"RRESP": { "actual": "m_axi_rresp[27:26]"},
+						"RVALID": { "actual": "m_axi_rvalid[13:13]"},
+						"WDATA": { "actual": "m_axi_wdata[447:416]"},
+						"WREADY": { "actual": "m_axi_wready[13:13]"},
+						"WSTRB": { "actual": "m_axi_wstrb[55:52]"},
+						"WVALID": { "actual": "m_axi_wvalid[13:13]"}
 					}
 				},
 				"/axi_interconnect_0/xbar/S00_AXI": {

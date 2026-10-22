@@ -160,6 +160,7 @@ class slave_xlconcat_0_0_core : public sc_module
               , In8    ( "In8" )
               , In9    ( "In9" )
               , In10    ( "In10" )
+              , In11    ( "In11" )
               , dout   ( "dout" )
     {
         SC_HAS_PROCESS(slave_xlconcat_0_0_core);
@@ -174,7 +175,8 @@ class slave_xlconcat_0_0_core : public sc_module
                       << In7 
                       << In8 
                       << In9 
-                      << In10 ;
+                      << In10 
+                      << In11 ;
         dont_initialize();
     }
 
@@ -182,7 +184,7 @@ class slave_xlconcat_0_0_core : public sc_module
    
     void concate_input_port_values()
     {
-        sc_bv <11> portConcateVal;
+        sc_bv <12> portConcateVal;
             portConcateVal.range(0,0) =  In0.read();
             portConcateVal.range(1,1) =  In1.read();
             portConcateVal.range(2,2) =  In2.read();
@@ -194,6 +196,7 @@ class slave_xlconcat_0_0_core : public sc_module
             portConcateVal.range(8,8) =  In8.read();
             portConcateVal.range(9,9) =  In9.read();
             portConcateVal.range(10,10) =  In10.read();
+            portConcateVal.range(11,11) =  In11.read();
         dout.write(portConcateVal);
     }
     public: 
@@ -208,7 +211,8 @@ class slave_xlconcat_0_0_core : public sc_module
         sc_in< sc_bv<IN8_WIDTH> >   In8;
         sc_in< sc_bv<IN9_WIDTH> >   In9;
         sc_in< sc_bv<IN10_WIDTH> >   In10;
-        sc_out< sc_bv <11> >  dout;
+        sc_in< sc_bv<IN11_WIDTH> >   In11;
+        sc_out< sc_bv <12> >  dout;
 
 };
 

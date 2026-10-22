@@ -25,7 +25,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='C:/Users/dell 4/Downloads/project_1-20260907T101315Z-1-001/project_1.runs/synth_1'
+HD_PWD='D:/vivado_programs/slave/project_1.runs/synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

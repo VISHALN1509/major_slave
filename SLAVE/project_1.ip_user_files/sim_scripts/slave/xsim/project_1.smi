@@ -11,21 +11,21 @@
 
 <MemInfoSimulation Version="1" Minor="1">
   <Processor Endianness="Little" InstPath="slave_i/microblaze_0">
-    <AddressSpace Name="microblaze_0_local_memory/dlmb_bram_if_cntlr" ECC="NONE" Begin="0" End="131072">
+    <AddressSpace Name="slave_i_microblaze_0.slave_i_microblaze_0_local_memory_lmb_bram_32K_3_ADDR_SPACE" ECC="NONE" Begin="0" End="32767">
       <BusBlock>
-        <BitLane MemType="microblaze_0_local_memory_lmb_bram_MEM_DEVICE" MemType_DataWidth="32" MemType_AddressDepth="131072">
+        <BitLane MemType="microblaze_0_local_memory_lmb_bram_32K_3_MEM_DEVICE" MemType_DataWidth="32" MemType_AddressDepth="32767">
           <DataWidth MSB="31" LSB="0"/>
-          <AddressRange Begin="0" End="131071"/>
+          <AddressRange Begin="0" End="8191"/>
           <Parity ON="false" NumBits="0"/>
           <MemFile Name="slave_lmb_bram_0.mem"/>
         </BitLane>
       </BusBlock>
     </AddressSpace>
-    <AddressSpace Name="axi_bram_ctrl_0" ECC="NONE" Begin="3221225472" End="3221233664">
+    <AddressSpace Name="slave_i_microblaze_0.slave_i_blk_mem_gen_0_8K_7_ADDR_SPACE" ECC="NONE" Begin="3221225472" End="3221233663">
       <BusBlock>
-        <BitLane MemType="blk_mem_gen_0_MEM_DEVICE" MemType_DataWidth="32" MemType_AddressDepth="3221233664">
+        <BitLane MemType="blk_mem_gen_0_8K_7_MEM_DEVICE" MemType_DataWidth="32" MemType_AddressDepth="3221233663">
           <DataWidth MSB="31" LSB="0"/>
-          <AddressRange Begin="3221225472" End="3221233663"/>
+          <AddressRange Begin="0" End="2047"/>
           <Parity ON="false" NumBits="0"/>
           <MemFile Name="slave_blk_mem_gen_0_0.mem"/>
         </BitLane>

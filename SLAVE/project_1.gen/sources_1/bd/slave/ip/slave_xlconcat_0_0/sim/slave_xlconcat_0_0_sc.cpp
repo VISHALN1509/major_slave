@@ -189,8 +189,8 @@ slave_xlconcat_0_0_sc::slave_xlconcat_0_0_sc(const sc_core::sc_module_name& nm) 
     model_param_props.addLong("IN125_WIDTH", "1");
     model_param_props.addLong("IN126_WIDTH", "1");
     model_param_props.addLong("IN127_WIDTH", "1");
-    model_param_props.addLong("dout_width", "11");
-    model_param_props.addLong("NUM_PORTS", "11");
+    model_param_props.addLong("dout_width", "12");
+    model_param_props.addLong("NUM_PORTS", "12");
     model_param_props.addString("COMPONENT_NAME", "slave_xlconcat_0_0");
 
   mp_impl = new slave_xlconcat_0_0_core("inst", model_param_props);

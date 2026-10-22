@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date         : Fri Aug 28 20:50:48 2026
-| Host         : Rohit-PC running 64-bit major release  (build 9200)
+| Date         : Sun Oct 11 21:19:52 2026
+| Host         : DESKTOP-936TA3L running 64-bit major release  (build 9200)
 | Command      : report_utilization -file slave_lmb_bram_0_utilization_synth.rpt -pb slave_lmb_bram_0_utilization_synth.pb
 | Design       : slave_lmb_bram_0
 | Device       : xc7a100tcsg324-1
@@ -72,9 +72,9 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-------------------+------+-------+------------+-----------+-------+
 |     Site Type     | Used | Fixed | Prohibited | Available | Util% |
 +-------------------+------+-------+------------+-----------+-------+
-| Block RAM Tile    |    2 |     0 |          0 |       135 |  1.48 |
-|   RAMB36/FIFO*    |    2 |     0 |          0 |       135 |  1.48 |
-|     RAMB36E1 only |    2 |       |            |           |       |
+| Block RAM Tile    |    8 |     0 |          0 |       135 |  5.93 |
+|   RAMB36/FIFO*    |    8 |     0 |          0 |       135 |  5.93 |
+|     RAMB36E1 only |    8 |       |            |           |       |
 |   RAMB18          |    0 |     0 |          0 |       270 |  0.00 |
 +-------------------+------+-------+------------+-----------+-------+
 * Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E1 or one FIFO18E1. However, if a FIFO18E1 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E1
@@ -153,9 +153,9 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
 | FDRE     |   12 |        Flop & Latch |
+| RAMB36E1 |    8 |        Block Memory |
 | LUT2     |    6 |                 LUT |
 | SRL16E   |    2 |  Distributed Memory |
-| RAMB36E1 |    2 |        Block Memory |
 | LUT4     |    2 |                 LUT |
 +----------+------+---------------------+
 

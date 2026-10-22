@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date             : Thu Oct  8 08:46:03 2026
+| Date             : Mon Oct 12 22:45:48 2026
 | Host             : DESKTOP-936TA3L running 64-bit major release  (build 9200)
 | Command          : report_power -file slave_wrapper_power_routed.rpt -pb slave_wrapper_power_summary_routed.pb -rpx slave_wrapper_power_routed.rpx
 | Design           : slave_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.274        |
+| Total On-Chip Power (W)  | 0.281        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.176        |
+| Dynamic (W)              | 0.183        |
 | Device Static (W)        | 0.098        |
 | Effective TJA (C/W)      | 4.6          |
-| Max Ambient (C)          | 83.8         |
-| Junction Temperature (C) | 26.2         |
+| Max Ambient (C)          | 83.7         |
+| Junction Temperature (C) | 26.3         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,21 +52,21 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.032 |        7 |       --- |             --- |
-| Slice Logic              |     0.015 |    15518 |       --- |             --- |
-|   LUT as Logic           |     0.013 |     5660 |     63400 |            8.93 |
-|   Register               |     0.001 |     6826 |    126800 |            5.38 |
+| Clocks                   |     0.033 |        7 |       --- |             --- |
+| Slice Logic              |     0.015 |    15797 |       --- |             --- |
+|   LUT as Logic           |     0.013 |     5770 |     63400 |            9.10 |
+|   Register               |     0.001 |     6947 |    126800 |            5.48 |
 |   CARRY4                 |    <0.001 |      196 |     15850 |            1.24 |
 |   LUT as Distributed RAM |    <0.001 |       64 |     19000 |            0.34 |
 |   F7/F8 Muxes            |    <0.001 |      112 |     63400 |            0.18 |
 |   LUT as Shift Register  |    <0.001 |      106 |     19000 |            0.56 |
-|   Others                 |    <0.001 |     1039 |       --- |             --- |
-| Signals                  |     0.015 |    10228 |       --- |             --- |
-| Block RAM                |     0.004 |        9 |       135 |            6.67 |
+|   Others                 |    <0.001 |     1067 |       --- |             --- |
+| Signals                  |     0.016 |    10442 |       --- |             --- |
+| Block RAM                |     0.005 |       15 |       135 |           11.11 |
 | MMCM                     |     0.106 |        1 |         6 |           16.67 |
-| I/O                      |     0.003 |       38 |       210 |           18.10 |
+| I/O                      |     0.007 |       42 |       210 |           20.00 |
 | Static Power             |     0.098 |          |           |                 |
-| Total                    |     0.274 |          |           |                 |
+| Total                    |     0.281 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -76,16 +76,16 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.083 |       0.067 |      0.016 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.086 |       0.070 |      0.016 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.077 |       0.059 |      0.018 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     0.005 |       0.001 |      0.004 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.006 |       0.002 |      0.004 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccbram   |       1.000 |     0.001 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
@@ -133,8 +133,8 @@ Table of Contents
 | Clock                                                   | Domain                                            | Constraint (ns) |
 +---------------------------------------------------------+---------------------------------------------------+-----------------+
 | clk_in1_0                                               | clk_in1_0                                         |            10.0 |
-| clk_out1_slave_clk_wiz_1_0                              | slave_i/clk_wiz_1/inst/clk_out1_slave_clk_wiz_1_0 |            10.0 |
-| clkfbout_slave_clk_wiz_1_0                              | slave_i/clk_wiz_1/inst/clkfbout_slave_clk_wiz_1_0 |            10.0 |
+| clk_out1_slave_clk_wiz_0_0                              | slave_i/clk_wiz_0/inst/clk_out1_slave_clk_wiz_0_0 |            10.0 |
+| clkfbout_slave_clk_wiz_0_0                              | slave_i/clk_wiz_0/inst/clkfbout_slave_clk_wiz_0_0 |            10.0 |
 | slave_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK   | slave_i/mdm_1/U0/Use_E2.BSCAN_I/DRCK              |            33.3 |
 | slave_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE | slave_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0      |            33.3 |
 +---------------------------------------------------------+---------------------------------------------------+-----------------+
@@ -146,33 +146,37 @@ Table of Contents
 3.1 By Hierarchy
 ----------------
 
-+------------------------+-----------+
-| Name                   | Power (W) |
-+------------------------+-----------+
-| slave_wrapper          |     0.176 |
-|   slave_i              |     0.173 |
-|     axi_bram_ctrl_0    |     0.002 |
-|       U0               |     0.002 |
-|     axi_interconnect_0 |     0.002 |
-|       xbar             |     0.002 |
-|     axi_quad_spi_0     |     0.008 |
-|       U0               |     0.008 |
-|     axi_quad_spi_1     |     0.008 |
-|       U0               |     0.008 |
-|     axi_quad_spi_2     |     0.008 |
-|       U0               |     0.008 |
-|     axi_quad_spi_3     |     0.008 |
-|       U0               |     0.008 |
-|     axi_quad_spi_4     |     0.008 |
-|       U0               |     0.008 |
-|     axi_timer_0        |     0.004 |
-|       U0               |     0.004 |
-|     blk_mem_gen_0      |     0.002 |
-|       U0               |     0.002 |
-|     clk_wiz_1          |     0.106 |
-|       inst             |     0.106 |
-|     microblaze_0       |     0.010 |
-|       U0               |     0.010 |
-+------------------------+-----------+
++-------------------------------+-----------+
+| Name                          | Power (W) |
++-------------------------------+-----------+
+| slave_wrapper                 |     0.183 |
+|   slave_i                     |     0.176 |
+|     axi_bram_ctrl_0           |     0.002 |
+|       U0                      |     0.002 |
+|     axi_intc_0                |     0.001 |
+|       U0                      |     0.001 |
+|     axi_interconnect_0        |     0.002 |
+|       xbar                    |     0.002 |
+|     axi_quad_spi_0            |     0.008 |
+|       U0                      |     0.008 |
+|     axi_quad_spi_1            |     0.008 |
+|       U0                      |     0.008 |
+|     axi_quad_spi_2            |     0.008 |
+|       U0                      |     0.008 |
+|     axi_quad_spi_3            |     0.008 |
+|       U0                      |     0.008 |
+|     axi_quad_spi_4            |     0.008 |
+|       U0                      |     0.008 |
+|     axi_timer_0               |     0.004 |
+|       U0                      |     0.004 |
+|     blk_mem_gen_0             |     0.002 |
+|       U0                      |     0.002 |
+|     clk_wiz_0                 |     0.106 |
+|       inst                    |     0.106 |
+|     microblaze_0              |     0.012 |
+|       U0                      |     0.012 |
+|     microblaze_0_local_memory |     0.002 |
+|       lmb_bram                |     0.002 |
++-------------------------------+-----------+
 
 

@@ -9,6 +9,9 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave || OR
 # IP: bd/slave/ip/slave_axi_interconnect_0_imp_xbar_0/slave_axi_interconnect_0_imp_xbar_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_interconnect_0_imp_xbar_0 || ORIG_REF_NAME==slave_axi_interconnect_0_imp_xbar_0} -quiet] -quiet
 
+# IP: bd/slave/ip/slave_axi_interconnect_0_imp_auto_pc_0/slave_axi_interconnect_0_imp_auto_pc_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_interconnect_0_imp_auto_pc_0 || ORIG_REF_NAME==slave_axi_interconnect_0_imp_auto_pc_0} -quiet] -quiet
+
 # IP: bd/slave/ip/slave_axi_interconnect_0_0/slave_axi_interconnect_0_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_interconnect_0_0 || ORIG_REF_NAME==slave_axi_interconnect_0_0} -quiet] -quiet
 
@@ -26,9 +29,6 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_u
 
 # IP: bd/slave/ip/slave_axi_quad_spi_0_0/slave_axi_quad_spi_0_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_quad_spi_0_0 || ORIG_REF_NAME==slave_axi_quad_spi_0_0} -quiet] -quiet
-
-# IP: bd/slave/ip/slave_axi_quad_spi_0_1/slave_axi_quad_spi_0_1.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_quad_spi_0_1 || ORIG_REF_NAME==slave_axi_quad_spi_0_1} -quiet] -quiet
 
 # IP: bd/slave/ip/slave_axi_quad_spi_1_0/slave_axi_quad_spi_1_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_quad_spi_1_0 || ORIG_REF_NAME==slave_axi_quad_spi_1_0} -quiet] -quiet
@@ -69,9 +69,6 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_lmb_b
 # IP: bd/slave/ip/slave_mdm_1_0/slave_mdm_1_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_mdm_1_0 || ORIG_REF_NAME==slave_mdm_1_0} -quiet] -quiet
 
-# IP: bd/slave/ip/slave_clk_wiz_1_0/slave_clk_wiz_1_0.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_clk_wiz_1_0 || ORIG_REF_NAME==slave_clk_wiz_1_0} -quiet] -quiet
-
 # IP: bd/slave/ip/slave_rst_clk_wiz_1_100M_0/slave_rst_clk_wiz_1_100M_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_rst_clk_wiz_1_100M_0 || ORIG_REF_NAME==slave_rst_clk_wiz_1_100M_0} -quiet] -quiet
 
@@ -84,7 +81,13 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_blk_m
 # IP: bd/slave/ip/slave_axi_quad_spi_4_0/slave_axi_quad_spi_4_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_quad_spi_4_0 || ORIG_REF_NAME==slave_axi_quad_spi_4_0} -quiet] -quiet
 
-# IP: bd/slave/ip/slave_axi_interconnect_0_imp_auto_pc_0/slave_axi_interconnect_0_imp_auto_pc_0.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_interconnect_0_imp_auto_pc_0 || ORIG_REF_NAME==slave_axi_interconnect_0_imp_auto_pc_0} -quiet] -quiet
+# IP: bd/slave/ip/slave_axi_quad_spi_5_0/slave_axi_quad_spi_5_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_quad_spi_5_0 || ORIG_REF_NAME==slave_axi_quad_spi_5_0} -quiet] -quiet
 
-# XDC: c:/Users/dell 4/Downloads/project_1-20260907T101315Z-1-001/project_1.gen/sources_1/bd/slave/slave_ooc.xdc
+# IP: bd/slave/ip/slave_clk_wiz_0_0_1/slave_clk_wiz_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_clk_wiz_0_0 || ORIG_REF_NAME==slave_clk_wiz_0_0} -quiet] -quiet
+
+# IP: bd/slave/ip/slave_axi_gpio_1_0/slave_axi_gpio_1_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==slave_axi_gpio_1_0 || ORIG_REF_NAME==slave_axi_gpio_1_0} -quiet] -quiet
+
+# XDC: d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/slave_ooc.xdc

@@ -77,14 +77,15 @@ module slave_xlconcat_0_0 (
   input bit [0 : 0] In8,
   input bit [0 : 0] In9,
   input bit [0 : 0] In10,
-  output bit [10 : 0] dout
+  input bit [0 : 0] In11,
+  output bit [11 : 0] dout
 );
 endmodule
 `endif
 
 `ifdef XCELIUM
 (* XMSC_MODULE_EXPORT *)
-module slave_xlconcat_0_0 (In0,In1,In2,In3,In4,In5,In6,In7,In8,In9,In10,dout)
+module slave_xlconcat_0_0 (In0,In1,In2,In3,In4,In5,In6,In7,In8,In9,In10,In11,dout)
 (* integer foreign = "SystemC";
 *);
   input bit [0 : 0] In0;
@@ -98,6 +99,7 @@ module slave_xlconcat_0_0 (In0,In1,In2,In3,In4,In5,In6,In7,In8,In9,In10,dout)
   input bit [0 : 0] In8;
   input bit [0 : 0] In9;
   input bit [0 : 0] In10;
-  output wire [10 : 0] dout;
+  input bit [0 : 0] In11;
+  output wire [11 : 0] dout;
 endmodule
 `endif
