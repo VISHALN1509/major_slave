@@ -1,0 +1,38 @@
+name: Master firmware verification
+on:
+  push:
+    branches: [feature/master-firmware]
+  pull_request:
+    paths:
+      - 'firmware/**'
+      - 'common/**'
+      - 'simulation/**'
+      - 'host/**'
+      - 'emulator/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'CMakeLists.txt'
+      - '.github/workflows/master-firmware.yml'
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build.py native
+  giga:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: '1.6.0'
+      - run: python3 scripts/build.py setup
+      - run: python3 scripts/build.py arduino --profile ethernet --boards 1 --channels 1
+      - run: python3 scripts/build.py arduino --profile usb --boards 1 --channels 4
+      - run: python3 scripts/build.py arduino --profile ethernet --boards 4 --channels 4
+      - run: python3 scripts/build.py emulator

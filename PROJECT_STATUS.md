@@ -9,3 +9,5 @@ Phase 00 remote verification matched 05e41403aa5db70cc2c1071e3773501ea36b35b6. P
 Phase 01 remote verification matched 145faf9de0e8c2f390922be5d4e2c1f2f10d822d. The pre-hardware package now includes Phases 02–07 and the software portion of Phase 13. All three native suites, ten Python tests, three M7 master configurations and the generator compile/run checks are recorded in docs/TEST_RESULTS.md. The presentation uses Plan C's verified desktop path with external FPGA evidence pending. Use docs/DEMO_GUIDE.md.
 
 Next physical activity is joint review with Vishal of the matching FPGA handoff, P1 packet vectors, async clock handling, CS abort/commit and shared MISO release. Confirm the shield and available external generator, then qualify Plan A or B at 1 MHz. No board was programmed or measured during pre-hardware verification.
+
+The software integration checkpoint 219a5698b04708e597bca808cac191329bdbc846 matched the remote feature branch. The CI workflow runs the same native tests and M7 profile builds on Linux and requests read-only repository access. Its YAML, job names and branch filter were checked locally. Consult the Actions run for the hosted result.
