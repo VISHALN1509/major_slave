@@ -1,12 +1,12 @@
-verilog xil_defaultlib -i "../../../../../../XILINX/2025.1/Vivado/data/rsb/busdef" --include "../../../../project_1.gen/sources_1/bd/slave/ipshared/ec67/hdl" --include "../../../../project_1.gen/sources_1/bd/slave/ipshared/a9be" \
+verilog xil_defaultlib -i "../../../../../../../XILINX/2025.1/Vivado/data/rsb/busdef" --include "../../../../project_1.gen/sources_1/bd/slave/ipshared/ec67/hdl" --include "../../../../project_1.gen/sources_1/bd/slave/ipshared/a9be" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_interconnect_0_imp_xbar_0/sim/slave_axi_interconnect_0_imp_xbar_0.v" \
-"../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_interconnect_0_imp_auto_pc_0/sim/slave_axi_interconnect_0_imp_auto_pc_0.v" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_xlconcat_0_0/sim/slave_xlconcat_0_0.v" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_lmb_bram_0/sim/slave_lmb_bram_0.v" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_blk_mem_gen_0_0/sim/slave_blk_mem_gen_0_0.v" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_clk_wiz_0_0_1/slave_clk_wiz_0_0_clk_wiz.v" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_clk_wiz_0_0_1/slave_clk_wiz_0_0.v" \
 "../../../../project_1.gen/sources_1/bd/slave/sim/slave.v" \
+"../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_interconnect_0_imp_auto_pc_0/sim/slave_axi_interconnect_0_imp_auto_pc_0.v" \
 
 verilog xil_defaultlib "glbl.v"
 

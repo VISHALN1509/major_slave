@@ -1,5 +1,5 @@
 namespace eval ::optrace {
-  variable script "D:/vivado_programs/slave/project_1.runs/impl_1/slave_wrapper.tcl"
+  variable script "D:/vivado_programs/MAJOR/slave/project_1.runs/impl_1/slave_wrapper.tcl"
   variable category "vivado_impl"
 }
 
@@ -109,7 +109,7 @@ set rc [catch {
   set_param general.usePosixSpawnForFork 1
   set_param runs.launchOptions { -jobs 6  }
   open_checkpoint slave_wrapper_routed.dcp
-  set_property webtalk.parent_dir D:/vivado_programs/slave/project_1.cache/wt [current_project]
+  set_property webtalk.parent_dir D:/vivado_programs/MAJOR/slave/project_1.cache/wt [current_project]
 set_property TOP slave_wrapper [current_fileset]
 OPTRACE "read constraints: write_bitstream" START { }
 OPTRACE "read constraints: write_bitstream" END { }

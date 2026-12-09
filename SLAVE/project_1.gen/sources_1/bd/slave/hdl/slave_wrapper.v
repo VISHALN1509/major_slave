@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-//Date        : Sun Oct 11 21:36:55 2026
+//Date        : Tue Dec  8 01:00:59 2026
 //Host        : DESKTOP-936TA3L running 64-bit major release  (build 9200)
 //Command     : generate_target slave_wrapper.bd
 //Design      : slave_wrapper
@@ -12,7 +12,7 @@
 
 module slave_wrapper
    (GPIO2_0_tri_i,
-    LED_tri_io,
+    LED_tri_o,
     MISO_0,
     MISO_1,
     MISO_2,
@@ -43,9 +43,11 @@ module slave_wrapper
     spisel_1,
     spisel_2,
     spisel_3,
-    spisel_4);
+    spisel_4,
+    usb_uart_rxd,
+    usb_uart_txd);
   input [3:0]GPIO2_0_tri_i;
-  inout [3:0]LED_tri_io;
+  output [11:0]LED_tri_o;
   output MISO_0;
   output MISO_1;
   output MISO_2;
@@ -77,24 +79,11 @@ module slave_wrapper
   input spisel_2;
   input spisel_3;
   input spisel_4;
+  input usb_uart_rxd;
+  output usb_uart_txd;
 
   wire [3:0]GPIO2_0_tri_i;
-  wire [0:0]LED_tri_i_0;
-  wire [1:1]LED_tri_i_1;
-  wire [2:2]LED_tri_i_2;
-  wire [3:3]LED_tri_i_3;
-  wire [0:0]LED_tri_io_0;
-  wire [1:1]LED_tri_io_1;
-  wire [2:2]LED_tri_io_2;
-  wire [3:3]LED_tri_io_3;
-  wire [0:0]LED_tri_o_0;
-  wire [1:1]LED_tri_o_1;
-  wire [2:2]LED_tri_o_2;
-  wire [3:3]LED_tri_o_3;
-  wire [0:0]LED_tri_t_0;
-  wire [1:1]LED_tri_t_1;
-  wire [2:2]LED_tri_t_2;
-  wire [3:3]LED_tri_t_3;
+  wire [11:0]LED_tri_o;
   wire MISO_0;
   wire MISO_1;
   wire MISO_2;
@@ -126,32 +115,12 @@ module slave_wrapper
   wire spisel_2;
   wire spisel_3;
   wire spisel_4;
+  wire usb_uart_rxd;
+  wire usb_uart_txd;
 
-  IOBUF LED_tri_iobuf_0
-       (.I(LED_tri_o_0),
-        .IO(LED_tri_io[0]),
-        .O(LED_tri_i_0),
-        .T(LED_tri_t_0));
-  IOBUF LED_tri_iobuf_1
-       (.I(LED_tri_o_1),
-        .IO(LED_tri_io[1]),
-        .O(LED_tri_i_1),
-        .T(LED_tri_t_1));
-  IOBUF LED_tri_iobuf_2
-       (.I(LED_tri_o_2),
-        .IO(LED_tri_io[2]),
-        .O(LED_tri_i_2),
-        .T(LED_tri_t_2));
-  IOBUF LED_tri_iobuf_3
-       (.I(LED_tri_o_3),
-        .IO(LED_tri_io[3]),
-        .O(LED_tri_i_3),
-        .T(LED_tri_t_3));
   slave slave_i
        (.GPIO2_0_tri_i(GPIO2_0_tri_i),
-        .LED_tri_i({LED_tri_i_3,LED_tri_i_2,LED_tri_i_1,LED_tri_i_0}),
-        .LED_tri_o({LED_tri_o_3,LED_tri_o_2,LED_tri_o_1,LED_tri_o_0}),
-        .LED_tri_t({LED_tri_t_3,LED_tri_t_2,LED_tri_t_1,LED_tri_t_0}),
+        .LED_tri_o(LED_tri_o),
         .MISO_0(MISO_0),
         .MISO_1(MISO_1),
         .MISO_2(MISO_2),
@@ -182,5 +151,7 @@ module slave_wrapper
         .spisel_1(spisel_1),
         .spisel_2(spisel_2),
         .spisel_3(spisel_3),
-        .spisel_4(spisel_4));
+        .spisel_4(spisel_4),
+        .usb_uart_rxd(usb_uart_rxd),
+        .usb_uart_txd(usb_uart_txd));
 endmodule

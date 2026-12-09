@@ -7,7 +7,6 @@ vhdl xil_defaultlib  \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_1_0/sim/slave_axi_quad_spi_1_0.vhd" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_2_0/sim/slave_axi_quad_spi_2_0.vhd" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_gpio_0_0/sim/slave_axi_gpio_0_0.vhd" \
-"../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_timer_0_0/sim/slave_axi_timer_0_0.vhd" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_intc_0_0/sim/slave_axi_intc_0_0.vhd" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_microblaze_0_0/sim/slave_microblaze_0_0.vhd" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_dlmb_v10_0/sim/slave_dlmb_v10_0.vhd" \
@@ -20,6 +19,7 @@ vhdl xil_defaultlib  \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_4_0/sim/slave_axi_quad_spi_4_0.vhd" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_5_0/sim/slave_axi_quad_spi_5_0.vhd" \
 "../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_gpio_1_0/sim/slave_axi_gpio_1_0.vhd" \
+"../../../../project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_4_0/sim/slave_axi_uartlite_4_0.vhd" \
 
 # Do not sort compile order
 nosort

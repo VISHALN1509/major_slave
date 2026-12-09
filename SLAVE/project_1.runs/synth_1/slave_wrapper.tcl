@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "D:/vivado_programs/slave/project_1.runs/synth_1/slave_wrapper.tcl"
+  variable script "D:/vivado_programs/MAJOR/slave/project_1.runs/synth_1/slave_wrapper.tcl"
   variable category "vivado_synth"
 }
 
@@ -65,76 +65,69 @@ set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
 set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
-set_property webtalk.parent_dir D:/vivado_programs/slave/project_1.cache/wt [current_project]
-set_property parent.project_path D:/vivado_programs/slave/project_1.xpr [current_project]
+set_property webtalk.parent_dir D:/vivado_programs/MAJOR/slave/project_1.cache/wt [current_project]
+set_property parent.project_path D:/vivado_programs/MAJOR/slave/project_1.xpr [current_project]
 set_property XPM_LIBRARIES {XPM_CDC XPM_FIFO XPM_MEMORY} [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property board_part_repo_paths {D:/XILINX/2025.1/data/boards/board_files} [current_project]
 set_property board_part digilentinc.com:arty-a7-100:part0:1.1 [current_project]
-set_property ip_output_repo d:/vivado_programs/slave/project_1.cache/ip [current_project]
+set_property ip_output_repo d:/vivado_programs/MAJOR/slave/project_1.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_verilog -library xil_defaultlib D:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/hdl/slave_wrapper.v
-add_files D:/vivado_programs/slave/project_1.srcs/sources_1/bd/slave/slave.bd
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_interconnect_0_imp_xbar_0/slave_axi_interconnect_0_imp_xbar_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_interconnect_0_imp_auto_pc_0/slave_axi_interconnect_0_imp_auto_pc_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_0_0/slave_axi_uartlite_0_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_0_0/slave_axi_uartlite_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_0_1/slave_axi_uartlite_0_1_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_0_1/slave_axi_uartlite_0_1_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_1_0/slave_axi_uartlite_1_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_1_0/slave_axi_uartlite_1_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_2_0/slave_axi_uartlite_2_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_2_0/slave_axi_uartlite_2_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_0_0/slave_axi_quad_spi_0_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_0_0/slave_axi_quad_spi_0_0.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_0_0/slave_axi_quad_spi_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_0_0/slave_axi_quad_spi_0_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_1_0/slave_axi_quad_spi_1_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_1_0/slave_axi_quad_spi_1_0.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_1_0/slave_axi_quad_spi_1_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_1_0/slave_axi_quad_spi_1_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_2_0/slave_axi_quad_spi_2_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_2_0/slave_axi_quad_spi_2_0.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_2_0/slave_axi_quad_spi_2_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_2_0/slave_axi_quad_spi_2_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_gpio_0_0/slave_axi_gpio_0_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_gpio_0_0/slave_axi_gpio_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_timer_0_0/slave_axi_timer_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_intc_0_0/slave_axi_intc_0_0.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_intc_0_0/slave_axi_intc_0_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_intc_0_0/slave_axi_intc_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_microblaze_0_0/slave_microblaze_0_0.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_microblaze_0_0/slave_microblaze_0_0_ooc_debug.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_microblaze_0_0/slave_microblaze_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_dlmb_v10_0/slave_dlmb_v10_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_ilmb_v10_0/slave_ilmb_v10_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_dlmb_bram_if_cntlr_0/slave_dlmb_bram_if_cntlr_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_ilmb_bram_if_cntlr_0/slave_ilmb_bram_if_cntlr_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_lmb_bram_0/slave_lmb_bram_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_mdm_1_0/slave_mdm_1_0.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_mdm_1_0/slave_mdm_1_0_ooc_trace.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_rst_clk_wiz_1_100M_0/slave_rst_clk_wiz_1_100M_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_rst_clk_wiz_1_100M_0/slave_rst_clk_wiz_1_100M_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_bram_ctrl_0_0/slave_axi_bram_ctrl_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_blk_mem_gen_0_0/slave_blk_mem_gen_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_4_0/slave_axi_quad_spi_4_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_4_0/slave_axi_quad_spi_4_0.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_4_0/slave_axi_quad_spi_4_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_4_0/slave_axi_quad_spi_4_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_5_0/slave_axi_quad_spi_5_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_5_0/slave_axi_quad_spi_5_0.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_5_0/slave_axi_quad_spi_5_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_5_0/slave_axi_quad_spi_5_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_clk_wiz_0_0_1/slave_clk_wiz_0_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_clk_wiz_0_0_1/slave_clk_wiz_0_0.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_clk_wiz_0_0_1/slave_clk_wiz_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_gpio_1_0/slave_axi_gpio_1_0_board.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_gpio_1_0/slave_axi_gpio_1_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/slave_ooc.xdc]
-set_property used_in_implementation false [get_files -all d:/vivado_programs/slave/project_1.gen/sources_1/bd/slave/ip/slave_microblaze_0_0/data/mb_bootloop_le.elf]
+read_verilog -library xil_defaultlib D:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/hdl/slave_wrapper.v
+add_files D:/vivado_programs/MAJOR/slave/project_1.srcs/sources_1/bd/slave/slave.bd
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_0_0/slave_axi_uartlite_0_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_0_0/slave_axi_uartlite_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_0_1/slave_axi_uartlite_0_1_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_0_1/slave_axi_uartlite_0_1_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_1_0/slave_axi_uartlite_1_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_1_0/slave_axi_uartlite_1_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_2_0/slave_axi_uartlite_2_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_2_0/slave_axi_uartlite_2_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_0_0/slave_axi_quad_spi_0_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_0_0/slave_axi_quad_spi_0_0.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_0_0/slave_axi_quad_spi_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_0_0/slave_axi_quad_spi_0_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_1_0/slave_axi_quad_spi_1_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_1_0/slave_axi_quad_spi_1_0.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_1_0/slave_axi_quad_spi_1_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_1_0/slave_axi_quad_spi_1_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_2_0/slave_axi_quad_spi_2_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_2_0/slave_axi_quad_spi_2_0.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_2_0/slave_axi_quad_spi_2_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_2_0/slave_axi_quad_spi_2_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_gpio_0_0/slave_axi_gpio_0_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_gpio_0_0/slave_axi_gpio_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_intc_0_0/slave_axi_intc_0_0.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_intc_0_0/slave_axi_intc_0_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_intc_0_0/slave_axi_intc_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_microblaze_0_0/slave_microblaze_0_0.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_microblaze_0_0/slave_microblaze_0_0_ooc_debug.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_lmb_bram_0/slave_lmb_bram_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_mdm_1_0/slave_mdm_1_0.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_mdm_1_0/slave_mdm_1_0_ooc_trace.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_rst_clk_wiz_1_100M_0/slave_rst_clk_wiz_1_100M_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_blk_mem_gen_0_0/slave_blk_mem_gen_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_4_0/slave_axi_quad_spi_4_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_4_0/slave_axi_quad_spi_4_0.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_4_0/slave_axi_quad_spi_4_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_4_0/slave_axi_quad_spi_4_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_5_0/slave_axi_quad_spi_5_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_5_0/slave_axi_quad_spi_5_0.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_5_0/slave_axi_quad_spi_5_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_quad_spi_5_0/slave_axi_quad_spi_5_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_clk_wiz_0_0_1/slave_clk_wiz_0_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_clk_wiz_0_0_1/slave_clk_wiz_0_0.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_clk_wiz_0_0_1/slave_clk_wiz_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_gpio_1_0/slave_axi_gpio_1_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_gpio_1_0/slave_axi_gpio_1_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_4_0/slave_axi_uartlite_4_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_uartlite_4_0/slave_axi_uartlite_4_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_axi_interconnect_0_imp_auto_pc_0/slave_axi_interconnect_0_imp_auto_pc_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/slave_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/vivado_programs/MAJOR/slave/project_1.gen/sources_1/bd/slave/ip/slave_microblaze_0_0/data/mb_bootloop_le.elf]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -145,14 +138,14 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc {{C:/Users/dell 4/Downloads/constraints_slave_updated.xdc}}
-set_property used_in_implementation false [get_files {{C:/Users/dell 4/Downloads/constraints_slave_updated.xdc}}]
+read_xdc D:/vivado_programs/MAJOR/slave/project_1.srcs/constrs_1/new/slave_constraints.xdc
+set_property used_in_implementation false [get_files D:/vivado_programs/MAJOR/slave/project_1.srcs/constrs_1/new/slave_constraints.xdc]
 
 read_xdc dont_touch.xdc
 set_property used_in_implementation false [get_files dont_touch.xdc]
 set_param ips.enableIPCacheLiteLoad 1
 
-read_checkpoint -auto_incremental -incremental D:/vivado_programs/slave/project_1.srcs/utils_1/imports/synth_1/slave_wrapper.dcp
+read_checkpoint -auto_incremental -incremental D:/vivado_programs/MAJOR/slave/project_1.srcs/utils_1/imports/synth_1/slave_wrapper.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }

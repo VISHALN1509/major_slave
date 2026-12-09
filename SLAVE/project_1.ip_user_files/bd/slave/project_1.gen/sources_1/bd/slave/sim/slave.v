@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-//Date        : Sun Oct 11 21:36:55 2026
+//Date        : Wed Nov  4 19:33:53 2026
 //Host        : DESKTOP-936TA3L running 64-bit major release  (build 9200)
 //Command     : generate_target slave.bd
 //Design      : slave
@@ -2065,7 +2065,7 @@ module s00_couplers_imp_12DM6R4
   assign S_AXI_wready = M_AXI_wready;
 endmodule
 
-(* CORE_GENERATION_INFO = "slave,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=slave,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=44,numReposBlks=27,numNonXlnxBlks=0,numHierBlks=17,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=1,da_board_cnt=11,da_clkrst_cnt=1,da_mb_cnt=2,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "slave.hwdef" *) 
+(* CORE_GENERATION_INFO = "slave,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=slave,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=44,numReposBlks=27,numNonXlnxBlks=0,numHierBlks=17,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=1,da_board_cnt=11,da_clkrst_cnt=1,da_mb_cnt=2,synth_mode=None}" *) (* HW_HANDOFF = "slave.hwdef" *) 
 module slave
    (GPIO2_0_tri_i,
     LED_tri_i,
@@ -2101,7 +2101,9 @@ module slave
     spisel_1,
     spisel_2,
     spisel_3,
-    spisel_4);
+    spisel_4,
+    usb_uart_rxd,
+    usb_uart_txd);
   (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 GPIO2_0 TRI_I" *) (* X_INTERFACE_MODE = "Master" *) input [3:0]GPIO2_0_tri_i;
   (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 LED TRI_I" *) (* X_INTERFACE_MODE = "Master" *) input [3:0]LED_tri_i;
   (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 LED TRI_O" *) output [3:0]LED_tri_o;
@@ -2137,6 +2139,8 @@ module slave
   input spisel_2;
   input spisel_3;
   input spisel_4;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:uart:1.0 usb_uart RxD" *) (* X_INTERFACE_MODE = "Master" *) input usb_uart_rxd;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:uart:1.0 usb_uart TxD" *) output usb_uart_txd;
 
   wire [3:0]GPIO2_0_tri_i;
   wire [3:0]LED_tri_i;
@@ -2459,11 +2463,11 @@ module slave
   wire axi_quad_spi_3_ip2intc_irpt;
   wire axi_quad_spi_4_ip2intc_irpt;
   wire axi_quad_spi_5_ip2intc_irpt;
-  wire axi_timer_0_interrupt;
   wire axi_uartlite_0_interrupt;
   wire axi_uartlite_1_interrupt;
   wire axi_uartlite_2_interrupt;
   wire axi_uartlite_3_interrupt;
+  wire axi_uartlite_4_interrupt;
   wire clk_in1_0;
   wire clk_wiz_0_locked;
   wire [3:0]dip_switches_4bits_tri_i;
@@ -2505,6 +2509,8 @@ module slave
   wire spisel_2;
   wire spisel_3;
   wire spisel_4;
+  wire usb_uart_rxd;
+  wire usb_uart_txd;
   wire [11:0]xlconcat_0_dout;
 
   (* BMM_INFO_ADDRESS_SPACE = "byte  0xC0000000 32 > slave blk_mem_gen_0" *) 
@@ -2586,24 +2592,24 @@ module slave
         .gpio_io_t(LED_tri_t),
         .ip2intc_irpt(axi_gpio_1_ip2intc_irpt),
         .s_axi_aclk(microblaze_0_Clk),
-        .s_axi_araddr(axi_interconnect_0_M13_AXI_ARADDR[8:0]),
+        .s_axi_araddr(axi_interconnect_0_M09_AXI_ARADDR[8:0]),
         .s_axi_aresetn(Net),
-        .s_axi_arready(axi_interconnect_0_M13_AXI_ARREADY),
-        .s_axi_arvalid(axi_interconnect_0_M13_AXI_ARVALID),
-        .s_axi_awaddr(axi_interconnect_0_M13_AXI_AWADDR[8:0]),
-        .s_axi_awready(axi_interconnect_0_M13_AXI_AWREADY),
-        .s_axi_awvalid(axi_interconnect_0_M13_AXI_AWVALID),
-        .s_axi_bready(axi_interconnect_0_M13_AXI_BREADY),
-        .s_axi_bresp(axi_interconnect_0_M13_AXI_BRESP),
-        .s_axi_bvalid(axi_interconnect_0_M13_AXI_BVALID),
-        .s_axi_rdata(axi_interconnect_0_M13_AXI_RDATA),
-        .s_axi_rready(axi_interconnect_0_M13_AXI_RREADY),
-        .s_axi_rresp(axi_interconnect_0_M13_AXI_RRESP),
-        .s_axi_rvalid(axi_interconnect_0_M13_AXI_RVALID),
-        .s_axi_wdata(axi_interconnect_0_M13_AXI_WDATA),
-        .s_axi_wready(axi_interconnect_0_M13_AXI_WREADY),
-        .s_axi_wstrb(axi_interconnect_0_M13_AXI_WSTRB),
-        .s_axi_wvalid(axi_interconnect_0_M13_AXI_WVALID));
+        .s_axi_arready(axi_interconnect_0_M09_AXI_ARREADY),
+        .s_axi_arvalid(axi_interconnect_0_M09_AXI_ARVALID),
+        .s_axi_awaddr(axi_interconnect_0_M09_AXI_AWADDR[8:0]),
+        .s_axi_awready(axi_interconnect_0_M09_AXI_AWREADY),
+        .s_axi_awvalid(axi_interconnect_0_M09_AXI_AWVALID),
+        .s_axi_bready(axi_interconnect_0_M09_AXI_BREADY),
+        .s_axi_bresp(axi_interconnect_0_M09_AXI_BRESP),
+        .s_axi_bvalid(axi_interconnect_0_M09_AXI_BVALID),
+        .s_axi_rdata(axi_interconnect_0_M09_AXI_RDATA),
+        .s_axi_rready(axi_interconnect_0_M09_AXI_RREADY),
+        .s_axi_rresp(axi_interconnect_0_M09_AXI_RRESP),
+        .s_axi_rvalid(axi_interconnect_0_M09_AXI_RVALID),
+        .s_axi_wdata(axi_interconnect_0_M09_AXI_WDATA),
+        .s_axi_wready(axi_interconnect_0_M09_AXI_WREADY),
+        .s_axi_wstrb(axi_interconnect_0_M09_AXI_WSTRB),
+        .s_axi_wvalid(axi_interconnect_0_M09_AXI_WVALID));
   slave_axi_intc_0_0 axi_intc_0
        (.intr(xlconcat_0_dout),
         .irq(axi_intc_0_interrupt_INTERRUPT),
@@ -3070,30 +3076,6 @@ module slave
         .sck_i(SCK_4),
         .spisel(spisel_4),
         .ss_i(1'b0));
-  slave_axi_timer_0_0 axi_timer_0
-       (.capturetrig0(1'b0),
-        .capturetrig1(1'b0),
-        .freeze(1'b0),
-        .interrupt(axi_timer_0_interrupt),
-        .s_axi_aclk(microblaze_0_Clk),
-        .s_axi_araddr(axi_interconnect_0_M09_AXI_ARADDR[4:0]),
-        .s_axi_aresetn(Net),
-        .s_axi_arready(axi_interconnect_0_M09_AXI_ARREADY),
-        .s_axi_arvalid(axi_interconnect_0_M09_AXI_ARVALID),
-        .s_axi_awaddr(axi_interconnect_0_M09_AXI_AWADDR[4:0]),
-        .s_axi_awready(axi_interconnect_0_M09_AXI_AWREADY),
-        .s_axi_awvalid(axi_interconnect_0_M09_AXI_AWVALID),
-        .s_axi_bready(axi_interconnect_0_M09_AXI_BREADY),
-        .s_axi_bresp(axi_interconnect_0_M09_AXI_BRESP),
-        .s_axi_bvalid(axi_interconnect_0_M09_AXI_BVALID),
-        .s_axi_rdata(axi_interconnect_0_M09_AXI_RDATA),
-        .s_axi_rready(axi_interconnect_0_M09_AXI_RREADY),
-        .s_axi_rresp(axi_interconnect_0_M09_AXI_RRESP),
-        .s_axi_rvalid(axi_interconnect_0_M09_AXI_RVALID),
-        .s_axi_wdata(axi_interconnect_0_M09_AXI_WDATA),
-        .s_axi_wready(axi_interconnect_0_M09_AXI_WREADY),
-        .s_axi_wstrb(axi_interconnect_0_M09_AXI_WSTRB),
-        .s_axi_wvalid(axi_interconnect_0_M09_AXI_WVALID));
   slave_axi_uartlite_0_0 axi_uartlite_0
        (.interrupt(axi_uartlite_0_interrupt),
         .rx(UART_0_rxd),
@@ -3186,6 +3168,29 @@ module slave
         .s_axi_wstrb(axi_interconnect_0_M03_AXI_WSTRB),
         .s_axi_wvalid(axi_interconnect_0_M03_AXI_WVALID),
         .tx(UART_3_txd));
+  slave_axi_uartlite_4_0 axi_uartlite_4
+       (.interrupt(axi_uartlite_4_interrupt),
+        .rx(usb_uart_rxd),
+        .s_axi_aclk(microblaze_0_Clk),
+        .s_axi_araddr(axi_interconnect_0_M13_AXI_ARADDR[3:0]),
+        .s_axi_aresetn(Net),
+        .s_axi_arready(axi_interconnect_0_M13_AXI_ARREADY),
+        .s_axi_arvalid(axi_interconnect_0_M13_AXI_ARVALID),
+        .s_axi_awaddr(axi_interconnect_0_M13_AXI_AWADDR[3:0]),
+        .s_axi_awready(axi_interconnect_0_M13_AXI_AWREADY),
+        .s_axi_awvalid(axi_interconnect_0_M13_AXI_AWVALID),
+        .s_axi_bready(axi_interconnect_0_M13_AXI_BREADY),
+        .s_axi_bresp(axi_interconnect_0_M13_AXI_BRESP),
+        .s_axi_bvalid(axi_interconnect_0_M13_AXI_BVALID),
+        .s_axi_rdata(axi_interconnect_0_M13_AXI_RDATA),
+        .s_axi_rready(axi_interconnect_0_M13_AXI_RREADY),
+        .s_axi_rresp(axi_interconnect_0_M13_AXI_RRESP),
+        .s_axi_rvalid(axi_interconnect_0_M13_AXI_RVALID),
+        .s_axi_wdata(axi_interconnect_0_M13_AXI_WDATA),
+        .s_axi_wready(axi_interconnect_0_M13_AXI_WREADY),
+        .s_axi_wstrb(axi_interconnect_0_M13_AXI_WSTRB),
+        .s_axi_wvalid(axi_interconnect_0_M13_AXI_WVALID),
+        .tx(usb_uart_txd));
   slave_blk_mem_gen_0_0 blk_mem_gen_0
        (.addra({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_0_BRAM_PORTA_ADDR}),
         .addrb({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_0_BRAM_PORTB_ADDR}),
@@ -3306,14 +3311,14 @@ module slave
        (.In0(axi_uartlite_0_interrupt),
         .In1(axi_uartlite_1_interrupt),
         .In10(axi_quad_spi_4_ip2intc_irpt),
-        .In11(axi_gpio_1_ip2intc_irpt),
+        .In11(axi_uartlite_4_interrupt),
         .In2(axi_uartlite_2_interrupt),
         .In3(axi_uartlite_3_interrupt),
         .In4(axi_quad_spi_0_ip2intc_irpt),
         .In5(axi_quad_spi_5_ip2intc_irpt),
         .In6(axi_quad_spi_2_ip2intc_irpt),
         .In7(axi_quad_spi_3_ip2intc_irpt),
-        .In8(axi_timer_0_interrupt),
+        .In8(axi_gpio_1_ip2intc_irpt),
         .In9(axi_gpio_0_ip2intc_irpt),
         .dout(xlconcat_0_dout));
 endmodule

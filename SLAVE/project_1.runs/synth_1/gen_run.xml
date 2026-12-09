@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1791825098" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/slave_wrapper.dcp">
+<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1796671861" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/slave_wrapper.dcp">
   <File Type="PA-TCL" Name="slave_wrapper.tcl"/>
   <File Type="REPORTS-TCL" Name="slave_wrapper_reports.tcl"/>
   <File Type="RDS-RDS" Name="slave_wrapper.vds"/>
@@ -35,12 +35,19 @@
     <Filter Type="Constrs"/>
     <File Path="C:/Users/dell 4/Downloads/constraints_slave_updated.xdc">
       <FileInfo>
+        <Attr Name="UserDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/constrs_1/new/slave_constraints.xdc">
+      <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
       </FileInfo>
     </File>
     <Config>
-      <Option Name="TargetConstrsFile" Val="C:/Users/dell 4/Downloads/constraints_slave_updated.xdc"/>
+      <Option Name="TargetConstrsFile" Val="$PSRCDIR/constrs_1/new/slave_constraints.xdc"/>
       <Option Name="ConstrsType" Val="XDC"/>
     </Config>
   </FileSet>
@@ -62,17 +69,4 @@
     <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
     <Step Id="synth_design"/>
   </Strategy>
-  <BlockFileSet Type="BlockSrcs" Name="slave_axi_quad_spi_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_axi_quad_spi_1_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_axi_quad_spi_2_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_axi_intc_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_axi_quad_spi_4_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_axi_gpio_1_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_dlmb_bram_if_cntlr_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_ilmb_bram_if_cntlr_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_lmb_bram_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_blk_mem_gen_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_axi_gpio_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_clk_wiz_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="slave_axi_interconnect_0_imp_xbar_0"/>
 </GenRun>

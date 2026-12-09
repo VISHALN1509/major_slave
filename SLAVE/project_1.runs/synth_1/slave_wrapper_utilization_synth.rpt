@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date         : Mon Oct 12 22:42:39 2026
+| Date         : Tue Dec  8 01:03:24 2026
 | Host         : DESKTOP-936TA3L running 64-bit major release  (build 9200)
 | Command      : report_utilization -file slave_wrapper_utilization_synth.rpt -pb slave_wrapper_utilization_synth.pb
 | Design       : slave_wrapper
@@ -28,18 +28,21 @@ Table of Contents
 1. Slice Logic
 --------------
 
-+-------------------------+------+-------+------------+-----------+-------+
-|        Site Type        | Used | Fixed | Prohibited | Available | Util% |
-+-------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*             |    0 |     0 |          0 |     63400 |  0.00 |
-|   LUT as Logic          |    0 |     0 |          0 |     63400 |  0.00 |
-|   LUT as Memory         |    0 |     0 |          0 |     19000 |  0.00 |
-| Slice Registers         |    0 |     0 |          0 |    126800 |  0.00 |
-|   Register as Flip Flop |    0 |     0 |          0 |    126800 |  0.00 |
-|   Register as Latch     |    0 |     0 |          0 |    126800 |  0.00 |
-| F7 Muxes                |    0 |     0 |          0 |     31700 |  0.00 |
-| F8 Muxes                |    0 |     0 |          0 |     15850 |  0.00 |
-+-------------------------+------+-------+------------+-----------+-------+
++----------------------------+------+-------+------------+-----------+-------+
+|          Site Type         | Used | Fixed | Prohibited | Available | Util% |
++----------------------------+------+-------+------------+-----------+-------+
+| Slice LUTs*                | 5983 |     0 |          0 |     63400 |  9.44 |
+|   LUT as Logic             | 5720 |     0 |          0 |     63400 |  9.02 |
+|   LUT as Memory            |  263 |     0 |          0 |     19000 |  1.38 |
+|     LUT as Distributed RAM |   64 |     0 |            |           |       |
+|     LUT as Shift Register  |  199 |     0 |            |           |       |
+| Slice Registers            | 6899 |     0 |          0 |    126800 |  5.44 |
+|   Register as Flip Flop    | 6898 |     0 |          0 |    126800 |  5.44 |
+|   Register as Latch        |    0 |     0 |          0 |    126800 |  0.00 |
+|   Register as AND/OR       |    1 |     0 |          0 |    126800 | <0.01 |
+| F7 Muxes                   |  113 |     0 |          0 |     31700 |  0.36 |
+| F8 Muxes                   |    0 |     0 |          0 |     15850 |  0.00 |
++----------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
 Warning! LUT value is adjusted to account for LUT combining.
 Warning! For any ECO changes, please run place_design if there are unplaced instances
@@ -51,29 +54,31 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-------+--------------+-------------+--------------+
 | Total | Clock Enable | Synchronous | Asynchronous |
 +-------+--------------+-------------+--------------+
-| 0     |            _ |           - |            - |
+| 1     |            _ |           - |            - |
 | 0     |            _ |           - |          Set |
 | 0     |            _ |           - |        Reset |
 | 0     |            _ |         Set |            - |
 | 0     |            _ |       Reset |            - |
 | 0     |          Yes |           - |            - |
-| 0     |          Yes |           - |          Set |
-| 0     |          Yes |           - |        Reset |
-| 0     |          Yes |         Set |            - |
-| 0     |          Yes |       Reset |            - |
+| 6     |          Yes |           - |          Set |
+| 38    |          Yes |           - |        Reset |
+| 314   |          Yes |         Set |            - |
+| 6540  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
 2. Memory
 ---------
 
-+----------------+------+-------+------------+-----------+-------+
-|    Site Type   | Used | Fixed | Prohibited | Available | Util% |
-+----------------+------+-------+------------+-----------+-------+
-| Block RAM Tile |    0 |     0 |          0 |       135 |  0.00 |
-|   RAMB36/FIFO* |    0 |     0 |          0 |       135 |  0.00 |
-|   RAMB18       |    0 |     0 |          0 |       270 |  0.00 |
-+----------------+------+-------+------------+-----------+-------+
++-------------------+------+-------+------------+-----------+-------+
+|     Site Type     | Used | Fixed | Prohibited | Available | Util% |
++-------------------+------+-------+------------+-----------+-------+
+| Block RAM Tile    |   85 |     0 |          0 |       135 | 62.96 |
+|   RAMB36/FIFO*    |   80 |     0 |          0 |       135 | 59.26 |
+|     RAMB36E1 only |   80 |       |            |           |       |
+|   RAMB18          |   10 |     0 |          0 |       270 |  3.70 |
+|     RAMB18E1 only |   10 |       |            |           |       |
++-------------------+------+-------+------------+-----------+-------+
 * Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E1 or one FIFO18E1. However, if a FIFO18E1 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E1
 
 
@@ -93,7 +98,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-----------------------------+------+-------+------------+-----------+-------+
 |          Site Type          | Used | Fixed | Prohibited | Available | Util% |
 +-----------------------------+------+-------+------------+-----------+-------+
-| Bonded IOB                  |   41 |     0 |          0 |       210 | 19.52 |
+| Bonded IOB                  |   52 |     0 |          0 |       210 | 24.76 |
 | Bonded IPADs                |    0 |     0 |          0 |         2 |  0.00 |
 | PHY_CONTROL                 |    0 |     0 |          0 |         6 |  0.00 |
 | PHASER_REF                  |    0 |     0 |          0 |         6 |  0.00 |
@@ -115,9 +120,9 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +------------+------+-------+------------+-----------+-------+
 |  Site Type | Used | Fixed | Prohibited | Available | Util% |
 +------------+------+-------+------------+-----------+-------+
-| BUFGCTRL   |    0 |     0 |          0 |        32 |  0.00 |
+| BUFGCTRL   |    3 |     0 |          0 |        32 |  9.38 |
 | BUFIO      |    0 |     0 |          0 |        24 |  0.00 |
-| MMCME2_ADV |    0 |     0 |          0 |         6 |  0.00 |
+| MMCME2_ADV |    1 |     0 |          0 |         6 | 16.67 |
 | PLLE2_ADV  |    0 |     0 |          0 |         6 |  0.00 |
 | BUFMRCE    |    0 |     0 |          0 |        12 |  0.00 |
 | BUFHCE     |    0 |     0 |          0 |        96 |  0.00 |
@@ -131,7 +136,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-------------+------+-------+------------+-----------+-------+
 |  Site Type  | Used | Fixed | Prohibited | Available | Util% |
 +-------------+------+-------+------------+-----------+-------+
-| BSCANE2     |    0 |     0 |          0 |         4 |  0.00 |
+| BSCANE2     |    1 |     0 |          0 |         4 | 25.00 |
 | CAPTUREE2   |    0 |     0 |          0 |         1 |  0.00 |
 | DNA_PORT    |    0 |     0 |          0 |         1 |  0.00 |
 | EFUSE_USR   |    0 |     0 |          0 |         1 |  0.00 |
@@ -146,48 +151,42 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 7. Primitives
 -------------
 
-+----------+------+---------------------+
-| Ref Name | Used | Functional Category |
-+----------+------+---------------------+
-| IBUF     |   32 |                  IO |
-| OBUF     |    9 |                  IO |
-| OBUFT    |    4 |                  IO |
-+----------+------+---------------------+
++------------+------+---------------------+
+|  Ref Name  | Used | Functional Category |
++------------+------+---------------------+
+| FDRE       | 6540 |        Flop & Latch |
+| LUT6       | 1954 |                 LUT |
+| LUT5       | 1405 |                 LUT |
+| LUT2       | 1336 |                 LUT |
+| LUT4       | 1155 |                 LUT |
+| LUT3       |  880 |                 LUT |
+| FDSE       |  314 |        Flop & Latch |
+| LUT1       |  212 |                 LUT |
+| SRL16E     |  191 |  Distributed Memory |
+| CARRY4     |  148 |          CarryLogic |
+| MUXF7      |  113 |               MuxFx |
+| RAMD32     |   96 |  Distributed Memory |
+| RAMB36E1   |   80 |        Block Memory |
+| FDCE       |   38 |        Flop & Latch |
+| RAMS32     |   32 |  Distributed Memory |
+| IBUF       |   30 |                  IO |
+| OBUF       |   22 |                  IO |
+| RAMB18E1   |   10 |        Block Memory |
+| SRLC16E    |    8 |  Distributed Memory |
+| FDPE       |    6 |        Flop & Latch |
+| BUFG       |    3 |               Clock |
+| MMCME2_ADV |    1 |               Clock |
+| BSCANE2    |    1 |              Others |
+| AND2B1L    |    1 |              Others |
++------------+------+---------------------+
 
 
 8. Black Boxes
 --------------
 
-+----------------------------------------+------+
-|                Ref Name                | Used |
-+----------------------------------------+------+
-| slave_rst_clk_wiz_1_100M_0             |    1 |
-| slave_microblaze_0_0                   |    1 |
-| slave_mdm_1_0                          |    1 |
-| slave_lmb_bram_0                       |    1 |
-| slave_ilmb_v10_0                       |    1 |
-| slave_ilmb_bram_if_cntlr_0             |    1 |
-| slave_dlmb_v10_0                       |    1 |
-| slave_dlmb_bram_if_cntlr_0             |    1 |
-| slave_clk_wiz_0_0                      |    1 |
-| slave_blk_mem_gen_0_0                  |    1 |
-| slave_axi_uartlite_2_0                 |    1 |
-| slave_axi_uartlite_1_0                 |    1 |
-| slave_axi_uartlite_0_1                 |    1 |
-| slave_axi_uartlite_0_0                 |    1 |
-| slave_axi_timer_0_0                    |    1 |
-| slave_axi_quad_spi_5_0                 |    1 |
-| slave_axi_quad_spi_4_0                 |    1 |
-| slave_axi_quad_spi_2_0                 |    1 |
-| slave_axi_quad_spi_1_0                 |    1 |
-| slave_axi_quad_spi_0_0                 |    1 |
-| slave_axi_interconnect_0_imp_xbar_0    |    1 |
-| slave_axi_interconnect_0_imp_auto_pc_0 |    1 |
-| slave_axi_intc_0_0                     |    1 |
-| slave_axi_gpio_1_0                     |    1 |
-| slave_axi_gpio_0_0                     |    1 |
-| slave_axi_bram_ctrl_0_0                |    1 |
-+----------------------------------------+------+
++----------+------+
+| Ref Name | Used |
++----------+------+
 
 
 9. Instantiated Netlists

@@ -7,7 +7,7 @@
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
 						"ACLK": { "actual": "s_axi_aclk"},
-						"ARADDR": { "actual": "s_axi_araddr[12:0]"},
+						"ARADDR": { "actual": "s_axi_araddr[17:0]"},
 						"ARBURST": { "actual": "s_axi_arburst[1:0]"},
 						"ARCACHE": { "actual": "s_axi_arcache[3:0]"},
 						"ARESETN": { "actual": "s_axi_aresetn"},
@@ -17,7 +17,7 @@
 						"ARREADY": { "actual": "s_axi_arready"},
 						"ARSIZE": { "actual": "s_axi_arsize[2:0]"},
 						"ARVALID": { "actual": "s_axi_arvalid"},
-						"AWADDR": { "actual": "s_axi_awaddr[12:0]"},
+						"AWADDR": { "actual": "s_axi_awaddr[17:0]"},
 						"AWBURST": { "actual": "s_axi_awburst[1:0]"},
 						"AWCACHE": { "actual": "s_axi_awcache[3:0]"},
 						"AWLEN": { "actual": "s_axi_awlen[7:0]"},
@@ -381,7 +381,7 @@
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
 						"ACLK": { "actual": "M11_ACLK"},
-						"ARADDR": { "actual": "M11_AXI_araddr[12:0]"},
+						"ARADDR": { "actual": "M11_AXI_araddr[17:0]"},
 						"ARBURST": { "actual": "M11_AXI_arburst[1:0]"},
 						"ARCACHE": { "actual": "M11_AXI_arcache[3:0]"},
 						"ARESETN": { "actual": "ARESETN"},
@@ -391,7 +391,7 @@
 						"ARREADY": { "actual": "M11_AXI_arready"},
 						"ARSIZE": { "actual": "M11_AXI_arsize[2:0]"},
 						"ARVALID": { "actual": "M11_AXI_arvalid"},
-						"AWADDR": { "actual": "M11_AXI_awaddr[12:0]"},
+						"AWADDR": { "actual": "M11_AXI_awaddr[17:0]"},
 						"AWBURST": { "actual": "M11_AXI_awburst[1:0]"},
 						"AWCACHE": { "actual": "M11_AXI_awcache[3:0]"},
 						"AWLEN": { "actual": "M11_AXI_awlen[7:0]"},
@@ -1021,7 +1021,7 @@
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
 						"ACLK": { "actual": "M_ACLK"},
-						"ARADDR": { "actual": "M_AXI_araddr[12:0]"},
+						"ARADDR": { "actual": "M_AXI_araddr[17:0]"},
 						"ARBURST": { "actual": "M_AXI_arburst[1:0]"},
 						"ARCACHE": { "actual": "M_AXI_arcache[3:0]"},
 						"ARESETN": { "actual": "M_ARESETN"},
@@ -1031,7 +1031,7 @@
 						"ARREADY": { "actual": "M_AXI_arready"},
 						"ARSIZE": { "actual": "M_AXI_arsize[2:0]"},
 						"ARVALID": { "actual": "M_AXI_arvalid"},
-						"AWADDR": { "actual": "M_AXI_awaddr[12:0]"},
+						"AWADDR": { "actual": "M_AXI_awaddr[17:0]"},
 						"AWBURST": { "actual": "M_AXI_awburst[1:0]"},
 						"AWCACHE": { "actual": "M_AXI_awcache[3:0]"},
 						"AWLEN": { "actual": "M_AXI_awlen[7:0]"},
@@ -1085,7 +1085,7 @@
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
 						"ACLK": { "actual": "aclk"},
-						"ARADDR": { "actual": "m_axi_araddr[12:0]"},
+						"ARADDR": { "actual": "m_axi_araddr[17:0]"},
 						"ARBURST": { "actual": "m_axi_arburst[1:0]"},
 						"ARCACHE": { "actual": "m_axi_arcache[3:0]"},
 						"ARESETN": { "actual": "aresetn"},
@@ -1097,7 +1097,7 @@
 						"ARREGION": { "actual": "m_axi_arregion[3:0]"},
 						"ARSIZE": { "actual": "m_axi_arsize[2:0]"},
 						"ARVALID": { "actual": "m_axi_arvalid"},
-						"AWADDR": { "actual": "m_axi_awaddr[12:0]"},
+						"AWADDR": { "actual": "m_axi_awaddr[17:0]"},
 						"AWBURST": { "actual": "m_axi_awburst[1:0]"},
 						"AWCACHE": { "actual": "m_axi_awcache[3:0]"},
 						"AWLEN": { "actual": "m_axi_awlen[7:0]"},
@@ -1127,12 +1127,12 @@
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
 						"ACLK": { "actual": "aclk"},
-						"ARADDR": { "actual": "s_axi_araddr[12:0]"},
+						"ARADDR": { "actual": "s_axi_araddr[17:0]"},
 						"ARESETN": { "actual": "aresetn"},
 						"ARPROT": { "actual": "s_axi_arprot[2:0]"},
 						"ARREADY": { "actual": "s_axi_arready"},
 						"ARVALID": { "actual": "s_axi_arvalid"},
-						"AWADDR": { "actual": "s_axi_awaddr[12:0]"},
+						"AWADDR": { "actual": "s_axi_awaddr[17:0]"},
 						"AWPROT": { "actual": "s_axi_awprot[2:0]"},
 						"AWREADY": { "actual": "s_axi_awready"},
 						"AWVALID": { "actual": "s_axi_awvalid"},
@@ -1807,30 +1807,6 @@
 						"WVALID": { "actual": "s_axi_wvalid"}
 					}
 				},
-				"/axi_timer_0/S_AXI": {
-					"interface": "xilinx.com:interface:aximm:1.0",
-					"ports": {
-						"ACLK": { "actual": "s_axi_aclk"},
-						"ARADDR": { "actual": "s_axi_araddr[4:0]"},
-						"ARESETN": { "actual": "s_axi_aresetn"},
-						"ARREADY": { "actual": "s_axi_arready"},
-						"ARVALID": { "actual": "s_axi_arvalid"},
-						"AWADDR": { "actual": "s_axi_awaddr[4:0]"},
-						"AWREADY": { "actual": "s_axi_awready"},
-						"AWVALID": { "actual": "s_axi_awvalid"},
-						"BREADY": { "actual": "s_axi_bready"},
-						"BRESP": { "actual": "s_axi_bresp[1:0]"},
-						"BVALID": { "actual": "s_axi_bvalid"},
-						"RDATA": { "actual": "s_axi_rdata[31:0]"},
-						"RREADY": { "actual": "s_axi_rready"},
-						"RRESP": { "actual": "s_axi_rresp[1:0]"},
-						"RVALID": { "actual": "s_axi_rvalid"},
-						"WDATA": { "actual": "s_axi_wdata[31:0]"},
-						"WREADY": { "actual": "s_axi_wready"},
-						"WSTRB": { "actual": "s_axi_wstrb[3:0]"},
-						"WVALID": { "actual": "s_axi_wvalid"}
-					}
-				},
 				"/axi_uartlite_0/S_AXI": {
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
@@ -1904,6 +1880,30 @@
 					}
 				},
 				"/axi_uartlite_3/S_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "s_axi_aclk"},
+						"ARADDR": { "actual": "s_axi_araddr[3:0]"},
+						"ARESETN": { "actual": "s_axi_aresetn"},
+						"ARREADY": { "actual": "s_axi_arready"},
+						"ARVALID": { "actual": "s_axi_arvalid"},
+						"AWADDR": { "actual": "s_axi_awaddr[3:0]"},
+						"AWREADY": { "actual": "s_axi_awready"},
+						"AWVALID": { "actual": "s_axi_awvalid"},
+						"BREADY": { "actual": "s_axi_bready"},
+						"BRESP": { "actual": "s_axi_bresp[1:0]"},
+						"BVALID": { "actual": "s_axi_bvalid"},
+						"RDATA": { "actual": "s_axi_rdata[31:0]"},
+						"RREADY": { "actual": "s_axi_rready"},
+						"RRESP": { "actual": "s_axi_rresp[1:0]"},
+						"RVALID": { "actual": "s_axi_rvalid"},
+						"WDATA": { "actual": "s_axi_wdata[31:0]"},
+						"WREADY": { "actual": "s_axi_wready"},
+						"WSTRB": { "actual": "s_axi_wstrb[3:0]"},
+						"WVALID": { "actual": "s_axi_wvalid"}
+					}
+				},
+				"/axi_uartlite_4/S_AXI": {
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
 						"ACLK": { "actual": "s_axi_aclk"},

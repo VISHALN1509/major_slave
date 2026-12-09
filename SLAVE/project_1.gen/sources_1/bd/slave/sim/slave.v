@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-//Date        : Sun Oct 11 21:36:55 2026
+//Date        : Tue Dec  8 01:00:59 2026
 //Host        : DESKTOP-936TA3L running 64-bit major release  (build 9200)
 //Command     : generate_target slave.bd
 //Design      : slave
@@ -1332,7 +1332,7 @@ module m11_couplers_imp_1KIVAXU
     S_AXI_wvalid);
   input M_ACLK;
   input M_ARESETN;
-  output [12:0]M_AXI_araddr;
+  output [17:0]M_AXI_araddr;
   output [1:0]M_AXI_arburst;
   output [3:0]M_AXI_arcache;
   output [7:0]M_AXI_arlen;
@@ -1341,7 +1341,7 @@ module m11_couplers_imp_1KIVAXU
   input M_AXI_arready;
   output [2:0]M_AXI_arsize;
   output M_AXI_arvalid;
-  output [12:0]M_AXI_awaddr;
+  output [17:0]M_AXI_awaddr;
   output [1:0]M_AXI_awburst;
   output [3:0]M_AXI_awcache;
   output [7:0]M_AXI_awlen;
@@ -1385,7 +1385,7 @@ module m11_couplers_imp_1KIVAXU
   input [3:0]S_AXI_wstrb;
   input S_AXI_wvalid;
 
-  wire [12:0]M_AXI_araddr;
+  wire [17:0]M_AXI_araddr;
   wire [1:0]M_AXI_arburst;
   wire [3:0]M_AXI_arcache;
   wire [7:0]M_AXI_arlen;
@@ -1394,7 +1394,7 @@ module m11_couplers_imp_1KIVAXU
   wire M_AXI_arready;
   wire [2:0]M_AXI_arsize;
   wire M_AXI_arvalid;
-  wire [12:0]M_AXI_awaddr;
+  wire [17:0]M_AXI_awaddr;
   wire [1:0]M_AXI_awburst;
   wire [3:0]M_AXI_awcache;
   wire [7:0]M_AXI_awlen;
@@ -1474,11 +1474,11 @@ module m11_couplers_imp_1KIVAXU
         .m_axi_wready(M_AXI_wready),
         .m_axi_wstrb(M_AXI_wstrb),
         .m_axi_wvalid(M_AXI_wvalid),
-        .s_axi_araddr(S_AXI_araddr[12:0]),
+        .s_axi_araddr(S_AXI_araddr[17:0]),
         .s_axi_arprot(S_AXI_arprot),
         .s_axi_arready(S_AXI_arready),
         .s_axi_arvalid(S_AXI_arvalid),
-        .s_axi_awaddr(S_AXI_awaddr[12:0]),
+        .s_axi_awaddr(S_AXI_awaddr[17:0]),
         .s_axi_awprot(S_AXI_awprot),
         .s_axi_awready(S_AXI_awready),
         .s_axi_awvalid(S_AXI_awvalid),
@@ -2065,12 +2065,10 @@ module s00_couplers_imp_12DM6R4
   assign S_AXI_wready = M_AXI_wready;
 endmodule
 
-(* CORE_GENERATION_INFO = "slave,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=slave,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=44,numReposBlks=27,numNonXlnxBlks=0,numHierBlks=17,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=1,da_board_cnt=11,da_clkrst_cnt=1,da_mb_cnt=2,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "slave.hwdef" *) 
+(* CORE_GENERATION_INFO = "slave,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=slave,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=44,numReposBlks=27,numNonXlnxBlks=0,numHierBlks=17,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=1,da_board_cnt=11,da_clkrst_cnt=1,da_mb_cnt=2,synth_mode=None}" *) (* HW_HANDOFF = "slave.hwdef" *) 
 module slave
    (GPIO2_0_tri_i,
-    LED_tri_i,
     LED_tri_o,
-    LED_tri_t,
     MISO_0,
     MISO_1,
     MISO_2,
@@ -2101,11 +2099,11 @@ module slave
     spisel_1,
     spisel_2,
     spisel_3,
-    spisel_4);
+    spisel_4,
+    usb_uart_rxd,
+    usb_uart_txd);
   (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 GPIO2_0 TRI_I" *) (* X_INTERFACE_MODE = "Master" *) input [3:0]GPIO2_0_tri_i;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 LED TRI_I" *) (* X_INTERFACE_MODE = "Master" *) input [3:0]LED_tri_i;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 LED TRI_O" *) output [3:0]LED_tri_o;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 LED TRI_T" *) output [3:0]LED_tri_t;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 LED TRI_O" *) (* X_INTERFACE_MODE = "Master" *) output [11:0]LED_tri_o;
   output MISO_0;
   output MISO_1;
   output MISO_2;
@@ -2137,11 +2135,11 @@ module slave
   input spisel_2;
   input spisel_3;
   input spisel_4;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:uart:1.0 usb_uart RxD" *) (* X_INTERFACE_MODE = "Master" *) input usb_uart_rxd;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:uart:1.0 usb_uart TxD" *) output usb_uart_txd;
 
   wire [3:0]GPIO2_0_tri_i;
-  wire [3:0]LED_tri_i;
-  wire [3:0]LED_tri_o;
-  wire [3:0]LED_tri_t;
+  wire [11:0]LED_tri_o;
   wire MISO_0;
   wire MISO_1;
   wire MISO_2;
@@ -2185,14 +2183,14 @@ module slave
   wire UART_2_txd;
   wire UART_3_rxd;
   wire UART_3_txd;
-  wire [12:0]axi_bram_ctrl_0_BRAM_PORTA_ADDR;
+  wire [17:0]axi_bram_ctrl_0_BRAM_PORTA_ADDR;
   wire axi_bram_ctrl_0_BRAM_PORTA_CLK;
   wire [31:0]axi_bram_ctrl_0_BRAM_PORTA_DIN;
   wire [31:0]axi_bram_ctrl_0_BRAM_PORTA_DOUT;
   wire axi_bram_ctrl_0_BRAM_PORTA_EN;
   wire axi_bram_ctrl_0_BRAM_PORTA_RST;
   wire [3:0]axi_bram_ctrl_0_BRAM_PORTA_WE;
-  wire [12:0]axi_bram_ctrl_0_BRAM_PORTB_ADDR;
+  wire [17:0]axi_bram_ctrl_0_BRAM_PORTB_ADDR;
   wire axi_bram_ctrl_0_BRAM_PORTB_CLK;
   wire [31:0]axi_bram_ctrl_0_BRAM_PORTB_DIN;
   wire [31:0]axi_bram_ctrl_0_BRAM_PORTB_DOUT;
@@ -2389,7 +2387,7 @@ module slave
   wire axi_interconnect_0_M10_AXI_WREADY;
   wire [3:0]axi_interconnect_0_M10_AXI_WSTRB;
   wire axi_interconnect_0_M10_AXI_WVALID;
-  wire [12:0]axi_interconnect_0_M11_AXI_ARADDR;
+  wire [17:0]axi_interconnect_0_M11_AXI_ARADDR;
   wire [1:0]axi_interconnect_0_M11_AXI_ARBURST;
   wire [3:0]axi_interconnect_0_M11_AXI_ARCACHE;
   wire [7:0]axi_interconnect_0_M11_AXI_ARLEN;
@@ -2398,7 +2396,7 @@ module slave
   wire axi_interconnect_0_M11_AXI_ARREADY;
   wire [2:0]axi_interconnect_0_M11_AXI_ARSIZE;
   wire axi_interconnect_0_M11_AXI_ARVALID;
-  wire [12:0]axi_interconnect_0_M11_AXI_AWADDR;
+  wire [17:0]axi_interconnect_0_M11_AXI_AWADDR;
   wire [1:0]axi_interconnect_0_M11_AXI_AWBURST;
   wire [3:0]axi_interconnect_0_M11_AXI_AWCACHE;
   wire [7:0]axi_interconnect_0_M11_AXI_AWLEN;
@@ -2459,11 +2457,11 @@ module slave
   wire axi_quad_spi_3_ip2intc_irpt;
   wire axi_quad_spi_4_ip2intc_irpt;
   wire axi_quad_spi_5_ip2intc_irpt;
-  wire axi_timer_0_interrupt;
   wire axi_uartlite_0_interrupt;
   wire axi_uartlite_1_interrupt;
   wire axi_uartlite_2_interrupt;
   wire axi_uartlite_3_interrupt;
+  wire axi_uartlite_4_interrupt;
   wire clk_in1_0;
   wire clk_wiz_0_locked;
   wire [3:0]dip_switches_4bits_tri_i;
@@ -2505,6 +2503,8 @@ module slave
   wire spisel_2;
   wire spisel_3;
   wire spisel_4;
+  wire usb_uart_rxd;
+  wire usb_uart_txd;
   wire [11:0]xlconcat_0_dout;
 
   (* BMM_INFO_ADDRESS_SPACE = "byte  0xC0000000 32 > slave blk_mem_gen_0" *) 
@@ -2581,29 +2581,27 @@ module slave
         .s_axi_wstrb(axi_interconnect_0_M08_AXI_WSTRB),
         .s_axi_wvalid(axi_interconnect_0_M08_AXI_WVALID));
   slave_axi_gpio_1_0 axi_gpio_1
-       (.gpio_io_i(LED_tri_i),
-        .gpio_io_o(LED_tri_o),
-        .gpio_io_t(LED_tri_t),
+       (.gpio_io_o(LED_tri_o),
         .ip2intc_irpt(axi_gpio_1_ip2intc_irpt),
         .s_axi_aclk(microblaze_0_Clk),
-        .s_axi_araddr(axi_interconnect_0_M13_AXI_ARADDR[8:0]),
+        .s_axi_araddr(axi_interconnect_0_M09_AXI_ARADDR[8:0]),
         .s_axi_aresetn(Net),
-        .s_axi_arready(axi_interconnect_0_M13_AXI_ARREADY),
-        .s_axi_arvalid(axi_interconnect_0_M13_AXI_ARVALID),
-        .s_axi_awaddr(axi_interconnect_0_M13_AXI_AWADDR[8:0]),
-        .s_axi_awready(axi_interconnect_0_M13_AXI_AWREADY),
-        .s_axi_awvalid(axi_interconnect_0_M13_AXI_AWVALID),
-        .s_axi_bready(axi_interconnect_0_M13_AXI_BREADY),
-        .s_axi_bresp(axi_interconnect_0_M13_AXI_BRESP),
-        .s_axi_bvalid(axi_interconnect_0_M13_AXI_BVALID),
-        .s_axi_rdata(axi_interconnect_0_M13_AXI_RDATA),
-        .s_axi_rready(axi_interconnect_0_M13_AXI_RREADY),
-        .s_axi_rresp(axi_interconnect_0_M13_AXI_RRESP),
-        .s_axi_rvalid(axi_interconnect_0_M13_AXI_RVALID),
-        .s_axi_wdata(axi_interconnect_0_M13_AXI_WDATA),
-        .s_axi_wready(axi_interconnect_0_M13_AXI_WREADY),
-        .s_axi_wstrb(axi_interconnect_0_M13_AXI_WSTRB),
-        .s_axi_wvalid(axi_interconnect_0_M13_AXI_WVALID));
+        .s_axi_arready(axi_interconnect_0_M09_AXI_ARREADY),
+        .s_axi_arvalid(axi_interconnect_0_M09_AXI_ARVALID),
+        .s_axi_awaddr(axi_interconnect_0_M09_AXI_AWADDR[8:0]),
+        .s_axi_awready(axi_interconnect_0_M09_AXI_AWREADY),
+        .s_axi_awvalid(axi_interconnect_0_M09_AXI_AWVALID),
+        .s_axi_bready(axi_interconnect_0_M09_AXI_BREADY),
+        .s_axi_bresp(axi_interconnect_0_M09_AXI_BRESP),
+        .s_axi_bvalid(axi_interconnect_0_M09_AXI_BVALID),
+        .s_axi_rdata(axi_interconnect_0_M09_AXI_RDATA),
+        .s_axi_rready(axi_interconnect_0_M09_AXI_RREADY),
+        .s_axi_rresp(axi_interconnect_0_M09_AXI_RRESP),
+        .s_axi_rvalid(axi_interconnect_0_M09_AXI_RVALID),
+        .s_axi_wdata(axi_interconnect_0_M09_AXI_WDATA),
+        .s_axi_wready(axi_interconnect_0_M09_AXI_WREADY),
+        .s_axi_wstrb(axi_interconnect_0_M09_AXI_WSTRB),
+        .s_axi_wvalid(axi_interconnect_0_M09_AXI_WVALID));
   slave_axi_intc_0_0 axi_intc_0
        (.intr(xlconcat_0_dout),
         .irq(axi_intc_0_interrupt_INTERRUPT),
@@ -3070,30 +3068,6 @@ module slave
         .sck_i(SCK_4),
         .spisel(spisel_4),
         .ss_i(1'b0));
-  slave_axi_timer_0_0 axi_timer_0
-       (.capturetrig0(1'b0),
-        .capturetrig1(1'b0),
-        .freeze(1'b0),
-        .interrupt(axi_timer_0_interrupt),
-        .s_axi_aclk(microblaze_0_Clk),
-        .s_axi_araddr(axi_interconnect_0_M09_AXI_ARADDR[4:0]),
-        .s_axi_aresetn(Net),
-        .s_axi_arready(axi_interconnect_0_M09_AXI_ARREADY),
-        .s_axi_arvalid(axi_interconnect_0_M09_AXI_ARVALID),
-        .s_axi_awaddr(axi_interconnect_0_M09_AXI_AWADDR[4:0]),
-        .s_axi_awready(axi_interconnect_0_M09_AXI_AWREADY),
-        .s_axi_awvalid(axi_interconnect_0_M09_AXI_AWVALID),
-        .s_axi_bready(axi_interconnect_0_M09_AXI_BREADY),
-        .s_axi_bresp(axi_interconnect_0_M09_AXI_BRESP),
-        .s_axi_bvalid(axi_interconnect_0_M09_AXI_BVALID),
-        .s_axi_rdata(axi_interconnect_0_M09_AXI_RDATA),
-        .s_axi_rready(axi_interconnect_0_M09_AXI_RREADY),
-        .s_axi_rresp(axi_interconnect_0_M09_AXI_RRESP),
-        .s_axi_rvalid(axi_interconnect_0_M09_AXI_RVALID),
-        .s_axi_wdata(axi_interconnect_0_M09_AXI_WDATA),
-        .s_axi_wready(axi_interconnect_0_M09_AXI_WREADY),
-        .s_axi_wstrb(axi_interconnect_0_M09_AXI_WSTRB),
-        .s_axi_wvalid(axi_interconnect_0_M09_AXI_WVALID));
   slave_axi_uartlite_0_0 axi_uartlite_0
        (.interrupt(axi_uartlite_0_interrupt),
         .rx(UART_0_rxd),
@@ -3119,7 +3093,7 @@ module slave
         .tx(UART_0_txd));
   slave_axi_uartlite_0_1 axi_uartlite_1
        (.interrupt(axi_uartlite_1_interrupt),
-        .rx(UART_2_rxd),
+        .rx(UART_1_rxd),
         .s_axi_aclk(microblaze_0_Clk),
         .s_axi_araddr(axi_interconnect_0_M01_AXI_ARADDR[3:0]),
         .s_axi_aresetn(Net),
@@ -3139,10 +3113,10 @@ module slave
         .s_axi_wready(axi_interconnect_0_M01_AXI_WREADY),
         .s_axi_wstrb(axi_interconnect_0_M01_AXI_WSTRB),
         .s_axi_wvalid(axi_interconnect_0_M01_AXI_WVALID),
-        .tx(UART_2_txd));
+        .tx(UART_1_txd));
   slave_axi_uartlite_1_0 axi_uartlite_2
        (.interrupt(axi_uartlite_2_interrupt),
-        .rx(UART_1_rxd),
+        .rx(UART_2_rxd),
         .s_axi_aclk(microblaze_0_Clk),
         .s_axi_araddr(axi_interconnect_0_M02_AXI_ARADDR[3:0]),
         .s_axi_aresetn(Net),
@@ -3162,7 +3136,7 @@ module slave
         .s_axi_wready(axi_interconnect_0_M02_AXI_WREADY),
         .s_axi_wstrb(axi_interconnect_0_M02_AXI_WSTRB),
         .s_axi_wvalid(axi_interconnect_0_M02_AXI_WVALID),
-        .tx(UART_1_txd));
+        .tx(UART_2_txd));
   slave_axi_uartlite_2_0 axi_uartlite_3
        (.interrupt(axi_uartlite_3_interrupt),
         .rx(UART_3_rxd),
@@ -3186,9 +3160,32 @@ module slave
         .s_axi_wstrb(axi_interconnect_0_M03_AXI_WSTRB),
         .s_axi_wvalid(axi_interconnect_0_M03_AXI_WVALID),
         .tx(UART_3_txd));
+  slave_axi_uartlite_4_0 axi_uartlite_4
+       (.interrupt(axi_uartlite_4_interrupt),
+        .rx(usb_uart_rxd),
+        .s_axi_aclk(microblaze_0_Clk),
+        .s_axi_araddr(axi_interconnect_0_M13_AXI_ARADDR[3:0]),
+        .s_axi_aresetn(Net),
+        .s_axi_arready(axi_interconnect_0_M13_AXI_ARREADY),
+        .s_axi_arvalid(axi_interconnect_0_M13_AXI_ARVALID),
+        .s_axi_awaddr(axi_interconnect_0_M13_AXI_AWADDR[3:0]),
+        .s_axi_awready(axi_interconnect_0_M13_AXI_AWREADY),
+        .s_axi_awvalid(axi_interconnect_0_M13_AXI_AWVALID),
+        .s_axi_bready(axi_interconnect_0_M13_AXI_BREADY),
+        .s_axi_bresp(axi_interconnect_0_M13_AXI_BRESP),
+        .s_axi_bvalid(axi_interconnect_0_M13_AXI_BVALID),
+        .s_axi_rdata(axi_interconnect_0_M13_AXI_RDATA),
+        .s_axi_rready(axi_interconnect_0_M13_AXI_RREADY),
+        .s_axi_rresp(axi_interconnect_0_M13_AXI_RRESP),
+        .s_axi_rvalid(axi_interconnect_0_M13_AXI_RVALID),
+        .s_axi_wdata(axi_interconnect_0_M13_AXI_WDATA),
+        .s_axi_wready(axi_interconnect_0_M13_AXI_WREADY),
+        .s_axi_wstrb(axi_interconnect_0_M13_AXI_WSTRB),
+        .s_axi_wvalid(axi_interconnect_0_M13_AXI_WVALID),
+        .tx(usb_uart_txd));
   slave_blk_mem_gen_0_0 blk_mem_gen_0
-       (.addra({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_0_BRAM_PORTA_ADDR}),
-        .addrb({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_0_BRAM_PORTB_ADDR}),
+       (.addra({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_0_BRAM_PORTA_ADDR}),
+        .addrb({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_0_BRAM_PORTB_ADDR}),
         .clka(axi_bram_ctrl_0_BRAM_PORTA_CLK),
         .clkb(axi_bram_ctrl_0_BRAM_PORTB_CLK),
         .dina(axi_bram_ctrl_0_BRAM_PORTA_DIN),
@@ -3306,14 +3303,14 @@ module slave
        (.In0(axi_uartlite_0_interrupt),
         .In1(axi_uartlite_1_interrupt),
         .In10(axi_quad_spi_4_ip2intc_irpt),
-        .In11(axi_gpio_1_ip2intc_irpt),
+        .In11(axi_uartlite_4_interrupt),
         .In2(axi_uartlite_2_interrupt),
         .In3(axi_uartlite_3_interrupt),
         .In4(axi_quad_spi_0_ip2intc_irpt),
         .In5(axi_quad_spi_5_ip2intc_irpt),
         .In6(axi_quad_spi_2_ip2intc_irpt),
         .In7(axi_quad_spi_3_ip2intc_irpt),
-        .In8(axi_timer_0_interrupt),
+        .In8(axi_gpio_1_ip2intc_irpt),
         .In9(axi_gpio_0_ip2intc_irpt),
         .dout(xlconcat_0_dout));
 endmodule
@@ -3835,7 +3832,7 @@ module slave_axi_interconnect_0_0
   output M10_AXI_wvalid;
   input M11_ACLK;
   input M11_ARESETN;
-  output [12:0]M11_AXI_araddr;
+  output [17:0]M11_AXI_araddr;
   output [1:0]M11_AXI_arburst;
   output [3:0]M11_AXI_arcache;
   output [7:0]M11_AXI_arlen;
@@ -3844,7 +3841,7 @@ module slave_axi_interconnect_0_0
   input M11_AXI_arready;
   output [2:0]M11_AXI_arsize;
   output M11_AXI_arvalid;
-  output [12:0]M11_AXI_awaddr;
+  output [17:0]M11_AXI_awaddr;
   output [1:0]M11_AXI_awburst;
   output [3:0]M11_AXI_awcache;
   output [7:0]M11_AXI_awlen;
@@ -4115,7 +4112,7 @@ module slave_axi_interconnect_0_0
   wire M10_AXI_wready;
   wire [3:0]M10_AXI_wstrb;
   wire M10_AXI_wvalid;
-  wire [12:0]M11_AXI_araddr;
+  wire [17:0]M11_AXI_araddr;
   wire [1:0]M11_AXI_arburst;
   wire [3:0]M11_AXI_arcache;
   wire [7:0]M11_AXI_arlen;
@@ -4124,7 +4121,7 @@ module slave_axi_interconnect_0_0
   wire M11_AXI_arready;
   wire [2:0]M11_AXI_arsize;
   wire M11_AXI_arvalid;
-  wire [12:0]M11_AXI_awaddr;
+  wire [17:0]M11_AXI_awaddr;
   wire [1:0]M11_AXI_awburst;
   wire [3:0]M11_AXI_awcache;
   wire [7:0]M11_AXI_awlen;

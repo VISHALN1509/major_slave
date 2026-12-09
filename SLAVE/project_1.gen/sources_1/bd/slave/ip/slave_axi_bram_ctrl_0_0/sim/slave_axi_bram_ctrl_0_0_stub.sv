@@ -68,7 +68,7 @@ typedef bit bit_as_bool;
 module slave_axi_bram_ctrl_0_0 (
   input bit_as_bool s_axi_aclk,
   input bit_as_bool s_axi_aresetn,
-  input bit [12 : 0] s_axi_awaddr,
+  input bit [17 : 0] s_axi_awaddr,
   input bit [7 : 0] s_axi_awlen,
   input bit [2 : 0] s_axi_awsize,
   input bit [1 : 0] s_axi_awburst,
@@ -85,7 +85,7 @@ module slave_axi_bram_ctrl_0_0 (
   output bit [1 : 0] s_axi_bresp,
   output bit_as_bool s_axi_bvalid,
   input bit_as_bool s_axi_bready,
-  input bit [12 : 0] s_axi_araddr,
+  input bit [17 : 0] s_axi_araddr,
   input bit [7 : 0] s_axi_arlen,
   input bit [2 : 0] s_axi_arsize,
   input bit [1 : 0] s_axi_arburst,
@@ -103,14 +103,14 @@ module slave_axi_bram_ctrl_0_0 (
   output bit_as_bool bram_clk_a,
   output bit_as_bool bram_en_a,
   output bit [3 : 0] bram_we_a,
-  output bit [12 : 0] bram_addr_a,
+  output bit [17 : 0] bram_addr_a,
   output bit [31 : 0] bram_wrdata_a,
   input bit [31 : 0] bram_rddata_a,
   output bit_as_bool bram_rst_b,
   output bit_as_bool bram_clk_b,
   output bit_as_bool bram_en_b,
   output bit [3 : 0] bram_we_b,
-  output bit [12 : 0] bram_addr_b,
+  output bit [17 : 0] bram_addr_b,
   output bit [31 : 0] bram_wrdata_b,
   input bit [31 : 0] bram_rddata_b
 );
@@ -124,7 +124,7 @@ module slave_axi_bram_ctrl_0_0 (s_axi_aclk,s_axi_aresetn,s_axi_awaddr,s_axi_awle
 *);
   input bit s_axi_aclk;
   input bit s_axi_aresetn;
-  input bit [12 : 0] s_axi_awaddr;
+  input bit [17 : 0] s_axi_awaddr;
   input bit [7 : 0] s_axi_awlen;
   input bit [2 : 0] s_axi_awsize;
   input bit [1 : 0] s_axi_awburst;
@@ -141,7 +141,7 @@ module slave_axi_bram_ctrl_0_0 (s_axi_aclk,s_axi_aresetn,s_axi_awaddr,s_axi_awle
   output wire [1 : 0] s_axi_bresp;
   output wire s_axi_bvalid;
   input bit s_axi_bready;
-  input bit [12 : 0] s_axi_araddr;
+  input bit [17 : 0] s_axi_araddr;
   input bit [7 : 0] s_axi_arlen;
   input bit [2 : 0] s_axi_arsize;
   input bit [1 : 0] s_axi_arburst;
@@ -159,14 +159,14 @@ module slave_axi_bram_ctrl_0_0 (s_axi_aclk,s_axi_aresetn,s_axi_awaddr,s_axi_awle
   output wire bram_clk_a;
   output wire bram_en_a;
   output wire [3 : 0] bram_we_a;
-  output wire [12 : 0] bram_addr_a;
+  output wire [17 : 0] bram_addr_a;
   output wire [31 : 0] bram_wrdata_a;
   input bit [31 : 0] bram_rddata_a;
   output wire bram_rst_b;
   output wire bram_clk_b;
   output wire bram_en_b;
   output wire [3 : 0] bram_we_b;
-  output wire [12 : 0] bram_addr_b;
+  output wire [17 : 0] bram_addr_b;
   output wire [31 : 0] bram_wrdata_b;
   input bit [31 : 0] bram_rddata_b;
 endmodule
